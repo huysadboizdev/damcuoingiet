@@ -256,15 +256,15 @@
 
 .envelope__dove {
   position: absolute;
-  top: 46%;
+  top: 42%;
   left: 50%;
-  width: clamp(110px, 22vw, 165px);
+  width: clamp(78px, 16vw, 108px);
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
+  transform: translate(-195%, -30%) scale(0.72);
 }
 
 .envelope__dove--right {
-  transform: translate(-50%, -50%) scale(0.5);
+  transform: translate(95%, -30%) scale(0.72);
 }
 
 /* Opening Beat Animations */
@@ -285,11 +285,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .envelope-stage[data-phase='opening'] .envelope__dove--left {
-    animation: doveFlightLeft 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+    animation: doveFlightLeft 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
   }
 
   .envelope-stage[data-phase='opening'] .envelope__dove--right {
-    animation: doveFlightRight 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+    animation: doveFlightRight 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
   }
 }
 
@@ -339,28 +339,40 @@
 @keyframes doveFlightLeft {
   0% {
     opacity: 0;
-    transform: translate(-50%, -40%) scale(0.45) rotate(8deg);
+    transform: translate(-195%, -26%) scale(0.72) rotate(-14deg);
   }
-  20% {
+  26% {
     opacity: 1;
+    transform: translate(-138%, -66%) scale(0.92) rotate(-6deg);
+  }
+  62%,
+  85% {
+    opacity: 1;
+    transform: translate(-99%, -82%) scale(1) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: translate(-185%, -195%) scale(1.12) rotate(-18deg);
+    transform: translate(-99%, -88%) scale(1.03) rotate(0deg);
   }
 }
 
 @keyframes doveFlightRight {
   0% {
     opacity: 0;
-    transform: translate(-50%, -40%) scale(0.55) rotate(-8deg);
+    transform: translate(95%, -26%) scale(0.72) rotate(14deg);
   }
-  20% {
+  26% {
     opacity: 1;
+    transform: translate(38%, -66%) scale(0.92) rotate(6deg);
+  }
+  62%,
+  85% {
+    opacity: 1;
+    transform: translate(-1%, -82%) scale(1) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: translate(95%, -195%) scale(1.18) rotate(14deg);
+    transform: translate(-1%, -88%) scale(1.03) rotate(0deg);
   }
 }
 

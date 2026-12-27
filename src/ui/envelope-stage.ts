@@ -16,7 +16,7 @@ export interface EnvelopeStageController {
   setGuestName: (name: string) => void;
 }
 
-const OPENING_DURATION_MS = 1350;
+const OPENING_DURATION_MS = 1650;
 
 /**
  * Renders the 3D paper-grain envelope opening sequence with wax seal and twin white doves.
