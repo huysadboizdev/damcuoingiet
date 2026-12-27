@@ -5,9 +5,10 @@ import {
 } from '../config/wedding.config';
 import { buildGuestInviteUrl } from '../core/guest';
 import { closeTopLayerDialog, createPhotoLightbox, setupDialogFallbacks } from './lightbox';
+import { createWeddingGate } from './wedding-gate';
 
-function createPhotoPlaceholder(label: string, variantClass: string): HTMLDivElement {
-  const box = document.createElement('div');
+function createPhotoPlaceholder(label: string, variantClass: string): HTMLSpanElement {
+  const box = document.createElement('span');
   box.className = `photo-placeholder ${variantClass}`;
 
   const icon = document.createElement('span');
@@ -258,10 +259,8 @@ export function createInvitationView(
   guestNameEl.textContent = guestName;
   guestBanner.append(bannerPrefix, guestNameEl);
 
-  const portraitFrame = document.createElement('div');
-  portraitFrame.className = 'hero__portrait-frame';
-
   const heroConfig = config.assets.heroPortrait;
+  let portraitMedia: HTMLElement;
   if (heroConfig.src) {
     const heroPortrait = document.createElement('img');
     heroPortrait.className = 'hero__portrait-img';
@@ -270,15 +269,19 @@ export function createInvitationView(
     heroPortrait.width = heroConfig.width;
     heroPortrait.height = heroConfig.height;
     heroPortrait.setAttribute('fetchpriority', 'high');
-    portraitFrame.append(heroPortrait);
+    portraitMedia = heroPortrait;
   } else {
-    portraitFrame.append(
-      createPhotoPlaceholder(
-        heroConfig.placeholderLabel || DEFAULT_PHOTO_PLACEHOLDER,
-        'hero__portrait-placeholder'
-      )
+    portraitMedia = createPhotoPlaceholder(
+      heroConfig.placeholderLabel || DEFAULT_PHOTO_PLACEHOLDER,
+      'hero__portrait-placeholder'
     );
   }
+
+  const portraitGate = createWeddingGate({
+    variant: 'hero',
+    slotContent: portraitMedia,
+    floralAsset: config.assets.floralCorner,
+  });
 
   const datePlaque = document.createElement('div');
   datePlaque.className = 'hero__date-plaque';
@@ -292,7 +295,7 @@ export function createInvitationView(
   dateLunar.textContent = config.ceremony.lunarDate;
 
   datePlaque.append(dateMain, dateLunar);
-  hero.append(archImg, heroDoves, heroEyebrow, heroNames, guestBanner, portraitFrame, datePlaque);
+  hero.append(archImg, heroDoves, heroEyebrow, heroNames, guestBanner, portraitGate, datePlaque);
 
   /* --- 2. BLESSING & TWO FAMILIES --- */
   const blessingSection = document.createElement('section');
@@ -336,6 +339,7 @@ export function createInvitationView(
     btn.className = 'gallery-item__btn';
     btn.setAttribute('aria-label', `Phóng to khung ảnh: ${photo.caption}`);
 
+    let mediaNode: HTMLElement;
     if (photo.src) {
       const img = document.createElement('img');
       img.className = 'gallery-item__img';
@@ -345,26 +349,32 @@ export function createInvitationView(
       img.height = photo.height;
       img.loading = 'lazy';
       img.decoding = 'async';
-      btn.append(img);
+      mediaNode = img;
     } else {
-      btn.append(
-        createPhotoPlaceholder(
-          photo.placeholderLabel || DEFAULT_PHOTO_PLACEHOLDER,
-          'gallery-item__placeholder'
-        )
+      mediaNode = createPhotoPlaceholder(
+        photo.placeholderLabel || DEFAULT_PHOTO_PLACEHOLDER,
+        'gallery-item__placeholder'
       );
     }
+
+    const isWide = photo.layout === 'landscape' || photo.layout === 'square';
+    const gateFrame = createWeddingGate({
+      variant: isWide ? 'gallery-arch' : 'gallery-portrait',
+      slotContent: mediaNode,
+      floralAsset: config.assets.floralCorner,
+      floralSide: index % 2 === 0 ? 'left' : 'right',
+    });
 
     const figcap = document.createElement('figcaption');
     figcap.className = 'gallery-item__caption';
     figcap.textContent = photo.caption;
 
-    btn.append(figcap);
+    btn.append(gateFrame);
     btn.addEventListener('click', () => {
       lightbox.openAt(index);
     });
 
-    figure.append(btn);
+    figure.append(btn, figcap);
     galleryGrid.append(figure);
   });
 

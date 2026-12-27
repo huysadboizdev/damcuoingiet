@@ -113,22 +113,91 @@
   font-weight: 700;
 }
 
-.hero__portrait-frame {
+/* Wedding Gate Architecture (Hero Full Reception Gate & Gallery Mini Gates) */
+.hero__wedding-gate {
   position: relative;
-  width: min(440px, 100%);
-  padding: 12px;
-  border-radius: 220px 220px 22px 22px;
-  background: linear-gradient(160deg, #fffdf9 0%, #f3ece1 100%);
-  border: 1px solid var(--border-hairline);
-  box-shadow: 0 20px 44px -18px rgba(64, 43, 30, 0.24);
+  width: min(490px, 100%);
+  container: hero-gate / inline-size;
+  margin-top: 4px;
+}
+
+.wedding-gate__stage {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.wedding-gate--hero .wedding-gate__stage {
+  aspect-ratio: 4 / 5;
+}
+
+.wedding-gate__window {
+  position: relative;
+  display: block;
+  overflow: clip;
+  background: linear-gradient(165deg, #fffdf9 0%, #f3ece1 100%);
+  border: 1px solid rgba(200, 162, 90, 0.36);
+}
+
+.wedding-gate--hero .wedding-gate__window {
+  position: absolute;
+  inset: 7.6% 9.5% 4.8%;
+  border-radius: 50% 50% 10px 10px / 37% 37% 10px 10px;
+  box-shadow: 0 22px 46px -22px rgba(64, 43, 30, 0.28);
+}
+
+.wedding-gate__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wedding-gate__floral {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(64, 43, 30, 0.1));
+}
+
+.wedding-gate__floral--shoulder-left {
+  top: 4%;
+  left: 4%;
+  width: 33%;
+  transform: rotate(74deg);
+}
+
+.wedding-gate__floral--shoulder-right {
+  top: 4%;
+  right: 4%;
+  width: 33%;
+  transform: scaleX(-1) rotate(74deg);
+}
+
+.wedding-gate__floral--plinth-left {
+  bottom: -1%;
+  left: -1.5%;
+  width: 21%;
+  transform: rotate(-4deg);
+}
+
+.wedding-gate__floral--plinth-right {
+  bottom: -1%;
+  right: -1.5%;
+  width: 21%;
+  transform: scaleX(-1) rotate(-4deg);
 }
 
 .hero__portrait-img {
+  display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  border-radius: 210px 210px 14px 14px;
+  border-radius: inherit;
 }
 
 .photo-placeholder {
@@ -138,7 +207,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 28px;
+  padding: 24px;
   text-align: center;
   background: linear-gradient(155deg, #fbf6ee 0%, #f1e5d3 100%);
   color: var(--ink-secondary);
@@ -147,20 +216,20 @@
 .photo-placeholder::after {
   content: '';
   position: absolute;
-  inset: 14px;
-  border: 1px dashed rgba(200, 162, 90, 0.58);
+  inset: 12px;
+  border: 1px dashed rgba(200, 162, 90, 0.54);
   border-radius: inherit;
   pointer-events: none;
 }
 
 .photo-placeholder__icon {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   color: var(--gold-champagne);
 }
 
 .photo-placeholder__label {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-size: clamp(1.05rem, 3.8cqi, 1.38rem);
   font-weight: 600;
   font-style: italic;
   color: var(--ink-primary);
@@ -169,8 +238,8 @@
 
 .hero__portrait-placeholder {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: 210px 210px 14px 14px;
+  height: 100%;
+  border-radius: inherit;
 }
 
 .hero__date-plaque {
@@ -316,17 +385,26 @@
   color: var(--ink-primary);
 }
 
-/* Editorial Gallery */
+/* Editorial Gallery — Synchronized Light Wedding Gates */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
+  align-items: stretch;
 }
 
 .gallery-item {
   position: relative;
   margin: 0;
   grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  container: gallery-card / inline-size;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(246, 239, 228, 0.86) 100%);
+  box-shadow: 0 12px 28px -18px rgba(45, 36, 32, 0.3);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
 .gallery-item--landscape {
@@ -334,50 +412,121 @@
 }
 
 .gallery-item__btn {
-  display: flex;
-  flex-direction: column;
+  display: block;
   width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  background: var(--bg-parchment);
-  overflow: hidden;
+  padding: clamp(10px, 3cqi, 16px) clamp(10px, 3cqi, 16px) 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-in;
-  text-align: left;
-  box-shadow: 0 12px 28px -18px rgba(45, 36, 32, 0.35);
+  text-align: inherit;
+}
+
+/* Stretch clickable hit area across the whole card cleanly (Modern Web Guidance card pattern) */
+.gallery-item__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+@supports selector(:has(*)) {
+  .gallery-item__btn:focus-visible {
+    outline: none;
+  }
+
+  .gallery-item:has(.gallery-item__btn:focus-visible) {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 3px;
+  }
+}
+
+.wedding-gate--gallery {
+  display: block;
+  width: 100%;
+}
+
+.wedding-gate--gallery-portrait .wedding-gate__stage {
+  aspect-ratio: 4 / 5;
+}
+
+.wedding-gate--gallery-portrait .wedding-gate__window {
+  position: absolute;
+  inset: 6.5% 7.5% 5.5%;
+  border-radius: 50% 50% 10px 10px / 38.64% 38.64% 10px 10px;
+}
+
+.wedding-gate--gallery-arch .wedding-gate__stage {
+  aspect-ratio: 4 / 3;
+}
+
+.wedding-gate--gallery-arch .wedding-gate__window {
+  position: absolute;
+  inset: 8.67% 7.75% 6%;
+  border-radius: 50% 50% 10px 10px / 22% 22% 10px 10px;
+}
+
+.wedding-gate__floral--gallery-left {
+  top: 2.6%;
+  left: 2.8%;
+  width: 25%;
+  transform: rotate(74deg);
+}
+
+.wedding-gate__floral--gallery-right {
+  top: 2.6%;
+  right: 2.8%;
+  width: 25%;
+  transform: scaleX(-1) rotate(74deg);
+}
+
+.wedding-gate--gallery-arch .wedding-gate__floral--gallery-left,
+.wedding-gate--gallery-arch .wedding-gate__floral--gallery-right {
+  top: 2%;
+  width: 21%;
 }
 
 .gallery-item__img,
 .gallery-item__placeholder {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 24%;
+  height: 100%;
+  border-radius: inherit;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.gallery-item__img {
+  object-fit: cover;
+  object-position: center 24%;
+}
+
 .gallery-item--landscape .gallery-item__img,
-.gallery-item--square .gallery-item__img,
-.gallery-item--landscape .gallery-item__placeholder,
-.gallery-item--square .gallery-item__placeholder {
-  aspect-ratio: 4 / 3;
+.gallery-item--square .gallery-item__img {
   object-position: center center;
 }
 
+.gallery-item__placeholder {
+  display: flex;
+  padding: clamp(14px, 5cqi, 22px);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-item__btn:hover .gallery-item__img {
+  .gallery-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -18px rgba(45, 36, 32, 0.34);
+  }
+
+  .gallery-item:hover .gallery-item__img {
     transform: scale(1.04);
   }
 }
 
 .gallery-item__caption {
-  padding: 12px 16px;
+  padding: 10px 16px 15px;
   margin-top: auto;
-  background: var(--bg-card);
-  font-size: 0.92rem;
+  text-align: center;
+  font-size: 0.94rem;
+  font-style: italic;
   color: var(--ink-secondary);
-  border-top: 1px solid var(--border-soft);
 }
 
 @media (max-width: 720px) {
