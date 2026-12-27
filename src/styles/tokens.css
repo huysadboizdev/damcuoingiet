@@ -1,0 +1,39 @@
+:root {
+  /* Royal Floral Garden Palette */
+  --bg-ivory: #faf6f0;
+  --bg-parchment: #f3ece1;
+  --bg-card: #fffdf9;
+  --bg-veil: rgba(255, 253, 249, 0.86);
+
+  --gold-champagne: #c8a25a;
+  --gold-light: #e5c787;
+  --gold-deep: #9a7836;
+  --gold-tint: rgba(200, 162, 90, 0.16);
+
+  --peony-blush: #e6b8be;
+  --peony-rose: #d48c9a;
+  --sage-leaf: #8fa488;
+
+  --ink-primary: #2d2420;
+  --ink-secondary: #6e5d55;
+  --ink-muted: #8c7a70;
+
+  --border-hairline: rgba(200, 162, 90, 0.35);
+  --border-soft: rgba(110, 93, 85, 0.14);
+
+  --shadow-card: 0 24px 60px -24px rgba(59, 41, 31, 0.18);
+  --shadow-envelope: 0 28px 65px -20px rgba(64, 43, 30, 0.28);
+  --shadow-floating: 0 12px 28px -10px rgba(45, 36, 32, 0.18);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive, serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --container-max: 960px;
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" width="420" height="200" fill="none">
+  <defs>
+    <linearGradient id="doveBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F7EFE3" />
+      <stop offset="100%" stop-color="#E3D2BE" />
+    </linearGradient>
+    <linearGradient id="doveWing" x1="0%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F4EADC" />
+      <stop offset="100%" stop-color="#D9C4AE" />
+    </linearGradient>
+    <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DFC180" />
+      <stop offset="50%" stop-color="#C8A25A" />
+      <stop offset="100%" stop-color="#E8CF96" />
+    </linearGradient>
+    <radialGradient id="blossom" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF7F8" />
+      <stop offset="60%" stop-color="#EBBBC4" />
+      <stop offset="100%" stop-color="#CE8796" />
+    </radialGradient>
+    <filter id="doveGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#5B4437" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Flowing champagne ribbon connecting the pair -->
+  <path d="M180 96 C192 122, 228 122, 240 96" stroke="url(#ribbonGold)" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M184 96 C162 122, 148 134, 134 142" stroke="url(#ribbonGold)" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+  <path d="M236 96 C258 122, 272 134, 286 142" stroke="url(#ribbonGold)" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Small floral knot carried by the doves -->
+  <g transform="translate(210 116)">
+    <circle cx="0" cy="0" r="11" fill="url(#blossom)" />
+    <circle cx="-8" cy="-3" r="6" fill="#F9DDE2" />
+    <circle cx="8" cy="-3" r="6" fill="#F9DDE2" />
+    <circle cx="0" cy="0" r="3" fill="#D5AE60" />
+  </g>
+
+  <!-- Left White Dove -->
+  <g filter="url(#doveGlow)">
+    <!-- Rear wing -->
+    <path d="M138 92 C110 40, 62 20, 34 26 C50 48, 70 68, 96 86 C78 78, 56 76, 44 82 C68 96, 98 102, 130 100 Z" fill="url(#doveWing)" />
+    <!-- Tail feathers -->
+    <path d="M98 118 C68 132, 42 146, 26 154 C46 154, 74 148, 102 134 Z" fill="url(#doveWing)" />
+    <path d="M104 124 C78 142, 54 158, 42 168 C64 164, 88 152, 112 134 Z" fill="#EFE4D6" />
+    <!-- Body & head -->
+    <path d="M96 122 C112 104, 140 84, 166 86 C178 86, 184 92, 184 97 C184 103, 174 109, 162 114 C144 122, 120 130, 96 122 Z" fill="url(#doveBody)" />
+    <!-- Front raised wing -->
+    <path d="M132 98 C108 56, 72 34, 46 36 C60 56, 80 76, 106 94 C114 100, 124 102, 132 98 Z" fill="#FFFFFF" opacity="0.92" />
+    <!-- Beak & eye -->
+    <path d="M182 95 L192 98 L182 100 Z" fill="#C8A25A" />
+    <circle cx="174" cy="94" r="1.7" fill="#4A3A31" />
+  </g>
+
+  <!-- Right Mirrored White Dove -->
+  <g transform="translate(420 0) scale(-1 1)" filter="url(#doveGlow)">
+    <path d="M138 92 C110 40, 62 20, 34 26 C50 48, 70 68, 96 86 C78 78, 56 76, 44 82 C68 96, 98 102, 130 100 Z" fill="url(#doveWing)" />
+    <path d="M98 118 C68 132, 42 146, 26 154 C46 154, 74 148, 102 134 Z" fill="url(#doveWing)" />
+    <path d="M104 124 C78 142, 54 158, 42 168 C64 164, 88 152, 112 134 Z" fill="#EFE4D6" />
+    <path d="M96 122 C112 104, 140 84, 166 86 C178 86, 184 92, 184 97 C184 103, 174 109, 162 114 C144 122, 120 130, 96 122 Z" fill="url(#doveBody)" />
+    <path d="M132 98 C108 56, 72 34, 46 36 C60 56, 80 76, 106 94 C114 100, 124 102, 132 98 Z" fill="#FFFFFF" opacity="0.92" />
+    <path d="M182 95 L192 98 L182 100 Z" fill="#C8A25A" />
+    <circle cx="174" cy="94" r="1.7" fill="#4A3A31" />
+  </g>
+</svg>

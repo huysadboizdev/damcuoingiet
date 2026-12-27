@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" fill="none">
+  <defs>
+    <linearGradient id="gardenSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF4E3" />
+      <stop offset="55%" stop-color="#F6DFCC" />
+      <stop offset="100%" stop-color="#E7CABC" />
+    </linearGradient>
+    <radialGradient id="sunBurst" cx="76%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#F9E3B8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#F6DFCC" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="stonePath" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8D8C5" />
+      <stop offset="100%" stop-color="#CEB79E" />
+    </linearGradient>
+    <radialGradient id="gardenPeony" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF9F7" />
+      <stop offset="62%" stop-color="#EBBAC4" />
+      <stop offset="100%" stop-color="#CC7E8F" />
+    </radialGradient>
+    <filter id="gardenBokeh" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#gardenSky)" />
+  <rect width="960" height="720" fill="url(#sunBurst)" />
+
+  <!-- Cypress silhouettes & garden hedge -->
+  <g opacity="0.72">
+    <ellipse cx="120" cy="280" rx="54" ry="180" fill="#9AA992" />
+    <ellipse cx="835" cy="260" rx="60" ry="190" fill="#A6B49E" />
+    <rect x="0" y="425" width="960" height="120" fill="#97A88E" opacity="0.55" />
+  </g>
+
+  <!-- Royal Garden Stone Balustrade -->
+  <g opacity="0.88">
+    <rect x="0" y="485" width="960" height="18" fill="#F2E7D8" />
+    <rect x="0" y="538" width="960" height="16" fill="#DECBB5" />
+    <rect x="90" y="503" width="22" height="35" rx="6" fill="#EFE3D3" />
+    <rect x="190" y="503" width="22" height="35" rx="6" fill="#EFE3D3" />
+    <rect x="290" y="503" width="22" height="35" rx="6" fill="#EFE3D3" />
+    <rect x="650" y="503" width="22" height="35" rx="6" fill="#EFE3D3" />
+    <rect x="750" y="503" width="22" height="35" rx="6" fill="#EFE3D3" />
+    <rect x="850" y="503" width="22" height="35" rx="6" fill="#EFE3D3" />
+  </g>
+
+  <!-- Stone Promenade Path -->
+  <path d="M210 554 L750 554 L960 720 L0 720 Z" fill="url(#stonePath)" />
+
+  <!-- Sunlit Peony Bushes flanking promenade -->
+  <g>
+    <ellipse cx="110" cy="600" rx="140" ry="90" fill="#81967B" />
+    <ellipse cx="850" cy="605" rx="145" ry="92" fill="#81967B" />
+    <circle cx="80" cy="575" r="32" fill="url(#gardenPeony)" />
+    <circle cx="148" cy="596" r="28" fill="#FFF8F5" />
+    <circle cx="188" cy="628" r="24" fill="url(#gardenPeony)" />
+    <circle cx="875" cy="572" r="34" fill="url(#gardenPeony)" />
+    <circle cx="808" cy="602" r="28" fill="#FFF8F5" />
+    <circle cx="765" cy="634" r="24" fill="url(#gardenPeony)" />
+  </g>
+
+  <!-- Golden bokeh accents -->
+  <g filter="url(#gardenBokeh)" opacity="0.52">
+    <circle cx="670" cy="180" r="38" fill="#FFF6DC" />
+    <circle cx="585" cy="240" r="26" fill="#FFECC8" />
+    <circle cx="320" cy="210" r="30" fill="#FFF9EA" />
+  </g>
+
+  <!-- Couple Walking Hand-in-Hand -->
+  <g>
+    <ellipse cx="482" cy="644" rx="115" ry="16" fill="#6F5744" opacity="0.22" />
+
+    <!-- Groom walking left-center -->
+    <path d="M402 435 L386 632 L416 632 L430 452 Z" fill="#2A221E" />
+    <path d="M430 452 L442 632 L470 632 L462 435 Z" fill="#221B18" />
+    <path d="M384 316 C386 294, 408 286, 434 286 C458 286, 474 298, 476 318 L470 448 L392 448 Z" fill="#3B312B" />
+    <path d="M420 288 L434 352 L448 288 Z" fill="#FFFDF9" />
+    <path d="M431 294 L437 294 L438 344 L434 352 L430 344 Z" fill="#C8A25A" />
+    <rect x="424" y="264" width="18" height="26" rx="8" fill="#ECC5AD" />
+    <ellipse cx="434" cy="244" rx="22" ry="27" fill="#ECC5AD" />
+    <path d="M412 240 C412 216, 436 210, 452 222 C458 228, 458 242, 450 246 C440 232, 422 232, 412 240 Z" fill="#211A17" />
+
+    <!-- Linked hands -->
+    <path d="M472 330 L494 404" stroke="#3B312B" stroke-width="20" stroke-linecap="round" />
+    <path d="M518 330 L494 404" stroke="#ECC5AD" stroke-width="14" stroke-linecap="round" />
+
+    <!-- Trailing Bridal Veil & Train -->
+    <path d="M546 244 C612 292, 650 420, 660 620 C596 644, 540 640, 514 624 Z" fill="#FFFFFF" opacity="0.45" />
+
+    <!-- Bride walking right-center -->
+    <path d="M508 394 C486 468, 456 566, 444 636 C504 652, 594 646, 646 624 C616 544, 586 462, 566 394 Z" fill="#FFFDF9" />
+    <path d="M512 324 C514 304, 530 298, 544 298 C558 298, 572 304, 574 324 L570 394 L508 394 Z" fill="#F9F2E7" />
+    <rect x="534" y="276" width="16" height="26" rx="8" fill="#F1CCBA" />
+    <ellipse cx="542" cy="254" rx="20" ry="26" fill="#F1CCBA" />
+    <path d="M522 250 C520 226, 548 218, 562 234 C568 242, 564 258, 554 260 C546 242, 530 240, 522 250 Z" fill="#2A1F1B" />
+    <circle cx="566" cy="248" r="9" fill="#241A16" />
+
+    <!-- Bride bouquet in outer hand -->
+    <g transform="translate(588 392)">
+      <ellipse cx="10" cy="4" rx="16" ry="10" fill="#8BA184" />
+      <circle cx="0" cy="0" r="14" fill="url(#gardenPeony)" />
+      <circle cx="-10" cy="-6" r="11" fill="#FFF9F6" />
+    </g>
+  </g>
+
+  <!-- Scattered petals on stone walkway -->
+  <ellipse cx="364" cy="672" rx="10" ry="5.5" transform="rotate(14 364 672)" fill="#F1BDC7" opacity="0.8" />
+  <ellipse cx="628" cy="686" rx="9" ry="5" transform="rotate(-22 628 686)" fill="#FFF8F3" opacity="0.8" />
+  <ellipse cx="512" cy="694" rx="8" ry="4.5" transform="rotate(32 512 694)" fill="#E7AEB9" opacity="0.7" />
+</svg>

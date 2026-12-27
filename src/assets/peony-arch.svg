@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" fill="none">
+  <defs>
+    <radialGradient id="peonyOuter" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFF9F7" />
+      <stop offset="55%" stop-color="#F6D5DB" />
+      <stop offset="100%" stop-color="#DFA1AE" />
+    </radialGradient>
+    <radialGradient id="peonyInner" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FBE9EC" />
+      <stop offset="55%" stop-color="#E5A9B5" />
+      <stop offset="100%" stop-color="#C87D8D" />
+    </radialGradient>
+    <radialGradient id="ivoryRose" cx="45%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#F8EFE3" />
+      <stop offset="100%" stop-color="#E6D2BC" />
+    </radialGradient>
+    <linearGradient id="sageLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9C9B3" />
+      <stop offset="55%" stop-color="#8FA488" />
+      <stop offset="100%" stop-color="#6B8065" />
+    </linearGradient>
+    <linearGradient id="goldSprig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3DFAF" />
+      <stop offset="50%" stop-color="#C8A25A" />
+      <stop offset="100%" stop-color="#9A7836" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5B3B3A" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- Delicate gold arch vine curve -->
+  <path d="M40 375 C110 185, 315 55, 600 44 C885 55, 1090 185, 1160 375" stroke="url(#goldSprig)" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
+  <path d="M72 392 C145 205, 338 78, 600 66 C862 78, 1055 205, 1128 392" stroke="url(#goldSprig)" stroke-width="1.2" stroke-dasharray="6 7" opacity="0.52" />
+
+  <!-- Left cascading eucalyptus & gold sprigs -->
+  <g filter="url(#softShadow)">
+    <g transform="translate(108 260) rotate(-32)">
+      <ellipse cx="0" cy="-24" rx="14" ry="30" fill="url(#sageLeaf)" />
+      <ellipse cx="18" cy="-8" rx="13" ry="26" transform="rotate(35 18 -8)" fill="url(#sageLeaf)" opacity="0.9" />
+      <ellipse cx="-18" cy="-4" rx="13" ry="25" transform="rotate(-38 -18 -4)" fill="url(#sageLeaf)" opacity="0.88" />
+      <ellipse cx="0" cy="22" rx="15" ry="28" fill="url(#sageLeaf)" opacity="0.85" />
+    </g>
+    <g transform="translate(215 162) rotate(-52)">
+      <ellipse cx="0" cy="-26" rx="15" ry="32" fill="url(#sageLeaf)" />
+      <ellipse cx="20" cy="-6" rx="13" ry="25" transform="rotate(42 20 -6)" fill="url(#sageLeaf)" opacity="0.92" />
+      <ellipse cx="-18" cy="4" rx="12" ry="24" transform="rotate(-35 -18 4)" fill="url(#sageLeaf)" opacity="0.86" />
+    </g>
+    <g transform="translate(362 94) rotate(-72)">
+      <ellipse cx="0" cy="-24" rx="14" ry="28" fill="url(#sageLeaf)" />
+      <ellipse cx="18" cy="0" rx="12" ry="24" transform="rotate(32 18 0)" fill="url(#sageLeaf)" opacity="0.9" />
+      <ellipse cx="-16" cy="8" rx="12" ry="22" transform="rotate(-32 -16 8)" fill="url(#sageLeaf)" opacity="0.84" />
+    </g>
+    <g transform="translate(505 56) rotate(-86)">
+      <ellipse cx="0" cy="-22" rx="13" ry="26" fill="url(#sageLeaf)" opacity="0.92" />
+      <ellipse cx="16" cy="4" rx="11" ry="22" transform="rotate(34 16 4)" fill="url(#sageLeaf)" opacity="0.84" />
+    </g>
+
+    <!-- Right mirrored eucalyptus sprigs -->
+    <g transform="translate(1092 260) scale(-1 1) rotate(-32)">
+      <ellipse cx="0" cy="-24" rx="14" ry="30" fill="url(#sageLeaf)" />
+      <ellipse cx="18" cy="-8" rx="13" ry="26" transform="rotate(35 18 -8)" fill="url(#sageLeaf)" opacity="0.9" />
+      <ellipse cx="-18" cy="-4" rx="13" ry="25" transform="rotate(-38 -18 -4)" fill="url(#sageLeaf)" opacity="0.88" />
+      <ellipse cx="0" cy="22" rx="15" ry="28" fill="url(#sageLeaf)" opacity="0.85" />
+    </g>
+    <g transform="translate(985 162) scale(-1 1) rotate(-52)">
+      <ellipse cx="0" cy="-26" rx="15" ry="32" fill="url(#sageLeaf)" />
+      <ellipse cx="20" cy="-6" rx="13" ry="25" transform="rotate(42 20 -6)" fill="url(#sageLeaf)" opacity="0.92" />
+      <ellipse cx="-18" cy="4" rx="12" ry="24" transform="rotate(-35 -18 4)" fill="url(#sageLeaf)" opacity="0.86" />
+    </g>
+    <g transform="translate(838 94) scale(-1 1) rotate(-72)">
+      <ellipse cx="0" cy="-24" rx="14" ry="28" fill="url(#sageLeaf)" />
+      <ellipse cx="18" cy="0" rx="12" ry="24" transform="rotate(32 18 0)" fill="url(#sageLeaf)" opacity="0.9" />
+      <ellipse cx="-16" cy="8" rx="12" ry="22" transform="rotate(-32 -16 8)" fill="url(#sageLeaf)" opacity="0.84" />
+    </g>
+    <g transform="translate(695 56) scale(-1 1) rotate(-86)">
+      <ellipse cx="0" cy="-22" rx="13" ry="26" fill="url(#sageLeaf)" opacity="0.92" />
+      <ellipse cx="16" cy="4" rx="11" ry="22" transform="rotate(34 16 4)" fill="url(#sageLeaf)" opacity="0.84" />
+    </g>
+
+    <!-- Gold accent leaves -->
+    <g fill="url(#goldSprig)" opacity="0.88">
+      <path d="M292 146 C306 122, 326 112, 344 112 C334 130, 316 144, 292 146 Z" />
+      <path d="M448 80 C464 60, 488 52, 506 54 C494 72, 474 82, 448 80 Z" />
+      <path d="M908 146 C894 122, 874 112, 856 112 C866 130, 884 144, 908 146 Z" />
+      <path d="M752 80 C736 60, 712 52, 694 54 C706 72, 726 82, 752 80 Z" />
+    </g>
+
+    <!-- Left Corner Peony Cluster -->
+    <g transform="translate(154 206)">
+      <circle cx="0" cy="0" r="56" fill="url(#peonyOuter)" />
+      <ellipse cx="-26" cy="-14" rx="34" ry="28" transform="rotate(-24 -26 -14)" fill="url(#peonyOuter)" />
+      <ellipse cx="26" cy="-12" rx="34" ry="28" transform="rotate(24 26 -12)" fill="url(#peonyOuter)" />
+      <ellipse cx="-16" cy="24" rx="32" ry="26" transform="rotate(18 -16 24)" fill="url(#peonyOuter)" />
+      <ellipse cx="20" cy="22" rx="32" ry="26" transform="rotate(-18 20 22)" fill="url(#peonyOuter)" />
+      <circle cx="0" cy="2" r="34" fill="url(#peonyInner)" />
+      <path d="M-22 -4 C-14 -24, 14 -24, 22 -4 C16 16, -16 16, -22 -4 Z" fill="#E39FAD" opacity="0.85" />
+      <path d="M-14 0 C-8 -14, 8 -14, 14 0 C8 12, -8 12, -14 0 Z" fill="#C9788A" opacity="0.8" />
+      <circle cx="0" cy="0" r="8" fill="#E9C679" />
+      <circle cx="-6" cy="-4" r="2.2" fill="#FFF7DF" />
+      <circle cx="6" cy="-3" r="2.2" fill="#FFF7DF" />
+      <circle cx="2" cy="5" r="2.2" fill="#FFF7DF" />
+    </g>
+
+    <!-- Right Mirrored Corner Peony Cluster -->
+    <g transform="translate(1046 206)">
+      <circle cx="0" cy="0" r="56" fill="url(#peonyOuter)" />
+      <ellipse cx="-26" cy="-14" rx="34" ry="28" transform="rotate(-24 -26 -14)" fill="url(#peonyOuter)" />
+      <ellipse cx="26" cy="-12" rx="34" ry="28" transform="rotate(24 26 -12)" fill="url(#peonyOuter)" />
+      <ellipse cx="-16" cy="24" rx="32" ry="26" transform="rotate(18 -16 24)" fill="url(#peonyOuter)" />
+      <ellipse cx="20" cy="22" rx="32" ry="26" transform="rotate(-18 20 22)" fill="url(#peonyOuter)" />
+      <circle cx="0" cy="2" r="34" fill="url(#peonyInner)" />
+      <path d="M-22 -4 C-14 -24, 14 -24, 22 -4 C16 16, -16 16, -22 -4 Z" fill="#E39FAD" opacity="0.85" />
+      <path d="M-14 0 C-8 -14, 8 -14, 14 0 C8 12, -8 12, -14 0 Z" fill="#C9788A" opacity="0.8" />
+      <circle cx="0" cy="0" r="8" fill="#E9C679" />
+      <circle cx="-6" cy="-4" r="2.2" fill="#FFF7DF" />
+      <circle cx="6" cy="-3" r="2.2" fill="#FFF7DF" />
+      <circle cx="2" cy="5" r="2.2" fill="#FFF7DF" />
+    </g>
+
+    <!-- Ivory Garden Roses flanking upper arch -->
+    <g transform="translate(264 128)">
+      <circle cx="0" cy="0" r="38" fill="url(#ivoryRose)" />
+      <ellipse cx="-16" cy="-8" rx="22" ry="18" fill="#FFFDF9" opacity="0.9" />
+      <ellipse cx="16" cy="8" rx="20" ry="16" fill="#F2E4D4" opacity="0.85" />
+      <path d="M-14 -2 C-8 -16, 12 -14, 14 0 C12 14, -10 14, -14 -2 Z" fill="#E9D6C1" />
+      <circle cx="0" cy="0" r="5" fill="#D5B26E" />
+    </g>
+    <g transform="translate(936 128)">
+      <circle cx="0" cy="0" r="38" fill="url(#ivoryRose)" />
+      <ellipse cx="-16" cy="-8" rx="22" ry="18" fill="#FFFDF9" opacity="0.9" />
+      <ellipse cx="16" cy="8" rx="20" ry="16" fill="#F2E4D4" opacity="0.85" />
+      <path d="M-14 -2 C-8 -16, 12 -14, 14 0 C12 14, -10 14, -14 -2 Z" fill="#E9D6C1" />
+      <circle cx="0" cy="0" r="5" fill="#D5B26E" />
+    </g>
+
+    <!-- Center-Top Crown Peony & Flanking Buds -->
+    <g transform="translate(600 56)">
+      <circle cx="-54" cy="10" r="28" fill="url(#ivoryRose)" />
+      <circle cx="54" cy="10" r="28" fill="url(#ivoryRose)" />
+      <circle cx="0" cy="0" r="46" fill="url(#peonyOuter)" />
+      <ellipse cx="-20" cy="-10" rx="26" ry="20" transform="rotate(-20 -20 -10)" fill="#FFF9F7" />
+      <ellipse cx="20" cy="-10" rx="26" ry="20" transform="rotate(20 20 -10)" fill="#FFF9F7" />
+      <circle cx="0" cy="2" r="26" fill="url(#peonyInner)" />
+      <path d="M-14 0 C-8 -14, 8 -14, 14 0 C8 12, -8 12, -14 0 Z" fill="#CE8192" />
+      <circle cx="0" cy="0" r="7" fill="#E8C272" />
+    </g>
+
+    <!-- Small blush buds along arch -->
+    <circle cx="408" cy="82" r="16" fill="url(#peonyInner)" />
+    <circle cx="792" cy="82" r="16" fill="url(#peonyInner)" />
+    <circle cx="96" cy="304" r="18" fill="url(#ivoryRose)" />
+    <circle cx="1104" cy="304" r="18" fill="url(#ivoryRose)" />
+    <circle cx="352" cy="104" r="7" fill="#E5C787" />
+    <circle cx="848" cy="104" r="7" fill="#E5C787" />
+  </g>
+</svg>
