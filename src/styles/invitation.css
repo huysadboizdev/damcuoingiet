@@ -69,11 +69,13 @@
 
 .hero__names {
   margin: 12px 0 8px;
-  font-family: var(--font-script);
-  font-size: clamp(2.15rem, 7.6vw, 4.4rem);
-  font-weight: 400;
+  font-family: var(--font-primary);
+  font-size: clamp(1.9rem, 6.2vw, 3.45rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
   color: var(--ink-primary);
-  line-height: 1.18;
+  line-height: 1.24;
   text-wrap: balance;
 }
 
@@ -523,8 +525,10 @@
 
 .invitation-footer__monogram {
   margin: 0 0 20px;
-  font-family: var(--font-script);
-  font-size: 2rem;
+  font-family: var(--font-primary);
+  font-size: clamp(1.55rem, 4.2vw, 2.05rem);
+  font-weight: 600;
+  font-style: italic;
   color: var(--gold-deep);
 }
 
@@ -788,8 +792,8 @@ dialog.host-link-dialog {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   background: var(--bg-parchment);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.82rem;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
   word-break: break-all;
   color: var(--ink-secondary);
 }
