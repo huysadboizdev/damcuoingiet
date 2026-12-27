@@ -42,15 +42,15 @@
 
 .hero__arch {
   width: min(640px, 100%);
-  margin-bottom: -124px;
+  margin-bottom: -86px;
   pointer-events: none;
 }
 
 .hero__doves {
   position: relative;
   z-index: 1;
-  width: clamp(180px, 34vw, 240px);
-  margin: 0 auto 10px;
+  width: clamp(235px, 42vw, 350px);
+  margin: 0 auto 12px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -490,7 +490,7 @@
 }
 
 .invitation-footer__doves {
-  width: clamp(132px, 24vw, 174px);
+  width: clamp(165px, 32vw, 225px);
   margin: 0 auto 12px;
   opacity: 0.96;
 }
@@ -505,7 +505,7 @@
 
 @media (max-width: 640px) {
   .hero__arch {
-    margin-bottom: -64px;
+    margin-bottom: -44px;
   }
 
   .invitation-footer {

@@ -258,13 +258,13 @@
   position: absolute;
   top: 42%;
   left: 50%;
-  width: clamp(78px, 16vw, 108px);
+  width: clamp(92px, 18vw, 138px);
   opacity: 0;
-  transform: translate(-195%, -30%) scale(0.72);
+  transform: translate(-215%, -40%) scale(0.76);
 }
 
 .envelope__dove--right {
-  transform: translate(95%, -30%) scale(0.72);
+  transform: translate(115%, -26%) scale(0.76);
 }
 
 /* Opening Beat Animations */
@@ -339,40 +339,40 @@
 @keyframes doveFlightLeft {
   0% {
     opacity: 0;
-    transform: translate(-195%, -26%) scale(0.72) rotate(-14deg);
+    transform: translate(-215%, -10%) scale(0.76) rotate(-10deg);
   }
   26% {
     opacity: 1;
-    transform: translate(-138%, -66%) scale(0.92) rotate(-6deg);
+    transform: translate(-165%, -48%) scale(0.92) rotate(-4deg);
   }
-  62%,
-  85% {
+  65%,
+  86% {
     opacity: 1;
-    transform: translate(-99%, -82%) scale(1) rotate(0deg);
+    transform: translate(-112%, -76%) scale(1) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: translate(-99%, -88%) scale(1.03) rotate(0deg);
+    transform: translate(-106%, -84%) scale(1.02) rotate(0deg);
   }
 }
 
 @keyframes doveFlightRight {
   0% {
     opacity: 0;
-    transform: translate(95%, -26%) scale(0.72) rotate(14deg);
+    transform: translate(115%, -10%) scale(0.76) rotate(10deg);
   }
   26% {
     opacity: 1;
-    transform: translate(38%, -66%) scale(0.92) rotate(6deg);
+    transform: translate(65%, -52%) scale(0.92) rotate(4deg);
   }
-  62%,
-  85% {
+  65%,
+  86% {
     opacity: 1;
-    transform: translate(-1%, -82%) scale(1) rotate(0deg);
+    transform: translate(12%, -82%) scale(1) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: translate(-1%, -88%) scale(1.03) rotate(0deg);
+    transform: translate(6%, -90%) scale(1.02) rotate(0deg);
   }
 }
 
