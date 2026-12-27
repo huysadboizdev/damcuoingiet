@@ -14,7 +14,15 @@ describe('computePetalCount', () => {
   });
 });
 
-describe('stepPetals', () => {
+describe('createPetal and stepPetals', () => {
+  it('assigns deterministic spriteIndex across available real petal sprites', () => {
+    const p0 = createPetal(800, 600, () => 0.1, false, 3);
+    const p2 = createPetal(800, 600, () => 0.9, false, 3);
+
+    expect(p0.spriteIndex).toBe(0);
+    expect(p2.spriteIndex).toBe(2);
+  });
+
   it('advances petal position downward with gentle wind sway', () => {
     const petal: Petal = createPetal(800, 600, () => 0.5);
     const startX = petal.x;
@@ -40,6 +48,7 @@ describe('stepPetals', () => {
       swayFreq: 1,
       opacity: 0.8,
       tone: 'blush',
+      spriteIndex: 1,
     };
 
     stepPetals([petal], 0.5, 800, 600, 2.0, false);
@@ -61,6 +70,7 @@ describe('stepPetals', () => {
       swayFreq: 1.5,
       opacity: 0.75,
       tone: 'ivory',
+      spriteIndex: 0,
     };
 
     stepPetals([petal], 0.5, 800, 600, 3.0, true);

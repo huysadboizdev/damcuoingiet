@@ -42,12 +42,12 @@
 
 .hero__arch {
   width: min(680px, 100%);
-  margin-bottom: -16px;
+  margin-bottom: -10px;
   pointer-events: none;
 }
 
 .hero__doves {
-  width: clamp(148px, 28vw, 220px);
+  width: clamp(180px, 34vw, 260px);
   margin: 0 auto 8px;
 }
 
@@ -123,6 +123,7 @@
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: center 22%;
   border-radius: 210px 210px 14px 14px;
 }
 
@@ -287,8 +288,10 @@
 }
 
 .gallery-item__btn {
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  height: 100%;
   padding: 0;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
@@ -303,15 +306,14 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 24%;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gallery-item--landscape .gallery-item__img {
-  aspect-ratio: 4 / 3;
-}
-
+.gallery-item--landscape .gallery-item__img,
 .gallery-item--square .gallery-item__img {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
+  object-position: center center;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -322,6 +324,7 @@
 
 .gallery-item__caption {
   padding: 12px 16px;
+  margin-top: auto;
   background: var(--bg-card);
   font-size: 0.92rem;
   color: var(--ink-secondary);
@@ -429,16 +432,41 @@
 
 /* Footer */
 .invitation-footer {
+  position: relative;
+  z-index: 2;
   margin-top: 42px;
-  padding-top: 28px;
+  padding: 28px 0 clamp(24px, 7vw, 48px);
   border-top: 1px solid var(--border-soft);
   text-align: center;
 }
 
 .invitation-footer__doves {
-  width: 136px;
+  width: clamp(120px, 22vw, 154px);
   margin: 0 auto 12px;
-  opacity: 0.9;
+  opacity: 0.94;
+}
+
+.invitation__corner {
+  position: absolute;
+  bottom: -8px;
+  width: clamp(88px, 16vw, 195px);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .invitation-footer {
+    padding-bottom: 84px;
+  }
+}
+
+.invitation__corner--left {
+  left: -8px;
+}
+
+.invitation__corner--right {
+  right: -8px;
+  transform: scaleX(-1);
 }
 
 .invitation-footer__blessing {
@@ -472,7 +500,7 @@
     [data-reveal] {
       animation: section-enter auto ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% entry 32%;
+      animation-range: entry 0% entry 18%;
     }
   }
 

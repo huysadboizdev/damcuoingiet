@@ -380,12 +380,29 @@ export function createInvitationView(
 
   const footerDoves = document.createElement('img');
   footerDoves.className = 'invitation-footer__doves';
-  footerDoves.src = config.assets.whiteDoves.src;
-  footerDoves.alt = '';
-  footerDoves.setAttribute('aria-hidden', 'true');
-  footerDoves.width = config.assets.whiteDoves.width;
-  footerDoves.height = config.assets.whiteDoves.height;
+  footerDoves.src = config.assets.doveSoaring.src;
+  footerDoves.alt = config.assets.doveSoaring.alt;
+  footerDoves.width = config.assets.doveSoaring.width;
+  footerDoves.height = config.assets.doveSoaring.height;
   footerDoves.loading = 'lazy';
+
+  const footerCornerLeft = document.createElement('img');
+  footerCornerLeft.className = 'invitation__corner invitation__corner--left';
+  footerCornerLeft.src = config.assets.floralCorner.src;
+  footerCornerLeft.alt = '';
+  footerCornerLeft.setAttribute('aria-hidden', 'true');
+  footerCornerLeft.width = config.assets.floralCorner.width;
+  footerCornerLeft.height = config.assets.floralCorner.height;
+  footerCornerLeft.loading = 'lazy';
+
+  const footerCornerRight = document.createElement('img');
+  footerCornerRight.className = 'invitation__corner invitation__corner--right';
+  footerCornerRight.src = config.assets.floralCorner.src;
+  footerCornerRight.alt = '';
+  footerCornerRight.setAttribute('aria-hidden', 'true');
+  footerCornerRight.width = config.assets.floralCorner.width;
+  footerCornerRight.height = config.assets.floralCorner.height;
+  footerCornerRight.loading = 'lazy';
 
   const footerBlessing = document.createElement('p');
   footerBlessing.className = 'invitation-footer__blessing';
@@ -414,7 +431,9 @@ export function createInvitationView(
     gallerySection,
     createDivider('❦'),
     ceremonySection,
-    footer
+    footer,
+    footerCornerLeft,
+    footerCornerRight
   );
 
   main.append(sheet, lightbox.element, hostLinkModal.dialog);

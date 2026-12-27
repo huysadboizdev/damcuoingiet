@@ -13,6 +13,7 @@ export interface Petal {
   swayFreq: number;
   opacity: number;
   tone: PetalTone;
+  spriteIndex: number;
 }
 
 const TONES: readonly PetalTone[] = ['blush', 'blush', 'ivory', 'rose', 'champagne'];
@@ -39,25 +40,28 @@ export function createPetal(
   width: number,
   height: number,
   rng: () => number = Math.random,
-  spawnAtTop = false
+  spawnAtTop = false,
+  spriteCount = 3
 ): Petal {
   const safeWidth = Math.max(width, 320);
   const safeHeight = Math.max(height, 480);
-  const size = 8 + rng() * 9;
+  const size = 10 + rng() * 10;
+  const safeSprites = Math.max(1, spriteCount);
 
   return {
     x: rng() * safeWidth,
-    y: spawnAtTop ? -(16 + rng() * 140) : rng() * safeHeight,
+    y: spawnAtTop ? -(20 + rng() * 140) : rng() * safeHeight,
     size,
-    vy: 28 + rng() * 34,
+    vy: 26 + rng() * 34,
     vx: -8 + rng() * 16,
     rotation: rng() * Math.PI * 2,
-    spin: (rng() - 0.5) * 1.4,
+    spin: (rng() - 0.5) * 1.35,
     swayPhase: rng() * Math.PI * 2,
     swayAmp: 12 + rng() * 20,
     swayFreq: 0.7 + rng() * 0.9,
-    opacity: 0.45 + rng() * 0.4,
+    opacity: 0.62 + rng() * 0.3,
     tone: TONES[Math.floor(rng() * TONES.length)],
+    spriteIndex: Math.min(safeSprites - 1, Math.floor(rng() * safeSprites)),
   };
 }
 
@@ -78,7 +82,7 @@ export function stepPetals(
   }
 
   const clampedDt = Math.min(dt, 0.08);
-  const margin = 32;
+  const margin = 36;
 
   for (const petal of petals) {
     const breeze = Math.sin(elapsedSeconds * petal.swayFreq + petal.swayPhase) * petal.swayAmp;
@@ -87,7 +91,7 @@ export function stepPetals(
     petal.rotation += petal.spin * clampedDt;
 
     if (petal.y > height + margin) {
-      petal.y = -(12 + rng() * 36);
+      petal.y = -(14 + rng() * 36);
       petal.x = rng() * Math.max(width, 320);
     }
 
@@ -102,6 +106,7 @@ export function stepPetals(
 export class PetalCanvasEngine {
   private readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D | null;
+  private readonly sprites: HTMLImageElement[] = [];
   private petals: Petal[] = [];
   private rafId: number | null = null;
   private lastTimestamp = 0;
@@ -111,10 +116,22 @@ export class PetalCanvasEngine {
   private userPaused = false;
   private documentHidden = false;
 
-  constructor(canvas: HTMLCanvasElement, startPaused = false) {
+  constructor(
+    canvas: HTMLCanvasElement,
+    startPaused = false,
+    petalSpriteUrls: string[] = []
+  ) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.userPaused = startPaused;
+
+    for (const url of petalSpriteUrls) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = url;
+      this.sprites.push(img);
+    }
+
     this.resize();
     this.bindEvents();
   }
@@ -134,15 +151,16 @@ export class PetalCanvasEngine {
     }
   }
 
-  public burst(extraCount = 12): void {
+  public burst(extraCount = 14): void {
     if (this.userPaused) {
       return;
     }
     const maxCap = 52;
     const available = Math.max(0, maxCap - this.petals.length);
     const toAdd = Math.min(extraCount, available);
+    const spriteCount = Math.max(1, this.sprites.length);
     for (let i = 0; i < toAdd; i += 1) {
-      const petal = createPetal(this.width, this.height, Math.random, true);
+      const petal = createPetal(this.width, this.height, Math.random, true, spriteCount);
       petal.vy *= 1.25;
       this.petals.push(petal);
     }
@@ -194,13 +212,14 @@ export class PetalCanvasEngine {
     }
 
     const desiredCount = computePetalCount(this.width);
+    const spriteCount = Math.max(1, this.sprites.length);
     if (this.petals.length === 0) {
       this.petals = Array.from({ length: desiredCount }, () =>
-        createPetal(this.width, this.height)
+        createPetal(this.width, this.height, Math.random, false, spriteCount)
       );
     } else if (this.petals.length < desiredCount) {
       while (this.petals.length < desiredCount) {
-        this.petals.push(createPetal(this.width, this.height, Math.random, true));
+        this.petals.push(createPetal(this.width, this.height, Math.random, true, spriteCount));
       }
     } else if (this.petals.length > desiredCount + 12) {
       this.petals.length = desiredCount;
@@ -256,8 +275,9 @@ export class PetalCanvasEngine {
     ctx.clearRect(0, 0, this.width, this.height);
 
     for (const petal of this.petals) {
-      const palette = TONE_PALETTES[petal.tone];
-      const flutter = 0.55 + 0.45 * Math.cos(this.elapsedSeconds * 2.1 + petal.swayPhase);
+      const flutter = 0.58 + 0.42 * Math.cos(this.elapsedSeconds * 2.1 + petal.swayPhase);
+      const sprite =
+        this.sprites.length > 0 ? this.sprites[petal.spriteIndex % this.sprites.length] : null;
 
       ctx.save();
       ctx.translate(petal.x, petal.y);
@@ -265,18 +285,24 @@ export class PetalCanvasEngine {
       ctx.scale(flutter, 1);
       ctx.globalAlpha = petal.opacity;
 
-      const s = petal.size;
-      const grad = ctx.createRadialGradient(0, -s * 0.15, s * 0.1, 0, 0, s);
-      grad.addColorStop(0, palette.inner);
-      grad.addColorStop(1, palette.outer);
+      if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+        const drawSize = petal.size * 1.95;
+        ctx.drawImage(sprite, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
+      } else {
+        const palette = TONE_PALETTES[petal.tone];
+        const s = petal.size;
+        const grad = ctx.createRadialGradient(0, -s * 0.15, s * 0.1, 0, 0, s);
+        grad.addColorStop(0, palette.inner);
+        grad.addColorStop(1, palette.outer);
 
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(0, -s * 0.75);
-      ctx.bezierCurveTo(s * 0.78, -s * 0.9, s * 0.95, s * 0.25, 0, s * 0.8);
-      ctx.bezierCurveTo(-s * 0.95, s * 0.25, -s * 0.78, -s * 0.9, 0, -s * 0.75);
-      ctx.closePath();
-      ctx.fill();
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.75);
+        ctx.bezierCurveTo(s * 0.78, -s * 0.9, s * 0.95, s * 0.25, 0, s * 0.8);
+        ctx.bezierCurveTo(-s * 0.95, s * 0.25, -s * 0.78, -s * 0.9, 0, -s * 0.75);
+        ctx.closePath();
+        ctx.fill();
+      }
 
       ctx.restore();
     }

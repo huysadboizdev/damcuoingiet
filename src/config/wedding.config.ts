@@ -1,10 +1,17 @@
-import coupleGarden from '../assets/couple-garden.svg';
-import coupleHero from '../assets/couple-hero.svg';
-import coupleRings from '../assets/couple-rings.svg';
-import coupleVeil from '../assets/couple-veil.svg';
-import peonyArch from '../assets/peony-arch.svg';
+import coupleBouquet from '../assets/couple-bouquet.jpg';
+import coupleGarden from '../assets/couple-garden.jpg';
+import coupleHero from '../assets/couple-hero.jpg';
+import coupleRings from '../assets/couple-rings.jpg';
+import doveLeft from '../assets/dove-left.png';
+import doveRight from '../assets/dove-right.png';
+import doveSoaring from '../assets/dove-soaring.png';
+import floralCorner from '../assets/floral-corner.png';
+import peonyArch from '../assets/peony-arch.png';
+import petal1 from '../assets/petal-1.png';
+import petal2 from '../assets/petal-2.png';
+import petal3 from '../assets/petal-3.png';
 import waxSeal from '../assets/wax-seal.svg';
-import whiteDoves from '../assets/white-doves.svg';
+import whiteDoves from '../assets/white-doves.png';
 
 export interface WeddingPhoto {
   id: string;
@@ -14,6 +21,13 @@ export interface WeddingPhoto {
   width: number;
   height: number;
   layout?: 'featured' | 'portrait' | 'landscape' | 'square';
+}
+
+export interface ImageAsset {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
 }
 
 export interface FamilyInfo {
@@ -55,16 +69,21 @@ export interface WeddingConfig {
   closingBlessing: string;
   assets: {
     heroPortrait: WeddingPhoto;
-    peonyArch: { src: string; width: number; height: number; alt: string };
-    whiteDoves: { src: string; width: number; height: number; alt: string };
-    waxSeal: { src: string; width: number; height: number; alt: string };
+    peonyArch: ImageAsset;
+    floralCorner: ImageAsset;
+    whiteDoves: ImageAsset;
+    doveLeft: ImageAsset;
+    doveRight: ImageAsset;
+    doveSoaring: ImageAsset;
+    waxSeal: ImageAsset;
+    petalSprites: string[];
   };
   gallery: WeddingPhoto[];
 }
 
 /**
  * FILE CẤU HÌNH TRUNG TÂM — CHỈ CẦN SỬA FILE NÀY ĐỂ THAY THÔNG TIN & ẢNH CƯỚI THẬT.
- * Để thay ảnh thật: chép file .jpg/.png vào `src/assets/` rồi đổi đường dẫn import ở đầu file.
+ * Để thay ảnh cặp đôi của riêng bạn: chép file .jpg/.png vào `src/assets/` rồi đổi đường dẫn import ở đầu file.
  */
 export const weddingConfig: WeddingConfig = {
   defaultGuestTitle: 'Quý Khách',
@@ -111,37 +130,71 @@ export const weddingConfig: WeddingConfig = {
     heroPortrait: {
       id: 'hero-portrait',
       src: coupleHero,
-      alt: 'Ảnh cưới Minh Quân và Thảo Vy đứng dưới vòm hoa mẫu đơn trong nắng chiều vàng',
-      caption: 'Khoảnh khắc hẹn ước dưới vòm hoa mẫu đơn',
+      alt: 'Ảnh cưới cô dâu chú rể ôm nhau hạnh phúc dưới ánh nắng chiều dịu ấm',
+      caption: 'Khoảnh khắc hẹn ước trọn đời',
       width: 720,
       height: 960,
       layout: 'featured',
     },
     peonyArch: {
       src: peonyArch,
-      width: 1200,
-      height: 420,
-      alt: 'Vòm hoa mẫu đơn hồng phấn và nhành lá ô-liu ánh vàng kim',
+      width: 1328,
+      height: 456,
+      alt: 'Vòm hoa mẫu đơn hồng, hoa hồng vườn và lá khuynh diệp thật',
+    },
+    floralCorner: {
+      src: floralCorner,
+      width: 420,
+      height: 383,
+      alt: 'Cụm hoa hồng phấn và lá khuynh diệp thật trang trí góc thiệp',
     },
     whiteDoves: {
       src: whiteDoves,
-      width: 420,
-      height: 200,
-      alt: 'Đôi chim bồ câu trắng tung cánh mang ruy băng hoa mẫu đơn',
+      width: 344,
+      height: 219,
+      alt: 'Cặp chim bồ câu trắng tung cánh bay cùng hoa hồng phấn',
+    },
+    doveLeft: {
+      src: doveLeft,
+      width: 316,
+      height: 320,
+      alt: 'Chim bồ câu trắng đang bay sang trái',
+    },
+    doveRight: {
+      src: doveRight,
+      width: 172,
+      height: 319,
+      alt: 'Chim bồ câu trắng đang bay sang phải',
+    },
+    doveSoaring: {
+      src: doveSoaring,
+      width: 508,
+      height: 477,
+      alt: 'Chim bồ câu trắng sải cánh tung bay thanh bình',
     },
     waxSeal: {
       src: waxSeal,
       width: 220,
       height: 220,
-      alt: 'Con dấu sáp vàng champagne chạm khắc bồ câu và hoa mẫu đơn',
+      alt: 'Con dấu sáp vàng champagne dập nổi họa tiết bồ câu và hoa mẫu đơn',
     },
+    petalSprites: [petal1, petal2, petal3],
   },
   gallery: [
     {
-      id: 'photo-arch',
+      id: 'photo-hero',
       src: coupleHero,
-      alt: 'Cô dâu Thảo Vy và chú rể Minh Quân dưới cổng hoa mẫu đơn',
-      caption: 'Dưới vòm hoa mẫu đơn — Nơi khởi đầu lời hứa trăm năm',
+      alt: 'Cô dâu trong chiếc voan trắng dịu dàng trong vòng tay chú rể dưới nắng chiều',
+      caption: 'Ánh nắng chiều dịu êm — Nơi khởi đầu lời hứa trăm năm',
+      width: 720,
+      height: 960,
+      layout: 'portrait',
+    },
+    {
+      id: 'photo-bouquet',
+      src: coupleBouquet,
+      alt: 'Bó hoa cưới hoa hồng phấn, mẫu đơn và lá khuynh diệp trên tay cô dâu',
+      caption: 'Bó hoa cưới rạng rỡ sắc hồng phấn và hương dịu nhẹ',
       width: 720,
       height: 960,
       layout: 'portrait',
@@ -149,25 +202,16 @@ export const weddingConfig: WeddingConfig = {
     {
       id: 'photo-garden',
       src: coupleGarden,
-      alt: 'Cô dâu chú rể nắm tay dạo bước trong khu vườn hoàng gia ngập nắng',
-      caption: 'Sánh bước bên nhau trên lối nhỏ khu vườn nắng mai',
+      alt: 'Cô dâu chú rể nắm tay nhau bước đi trên lối nhỏ rợp bóng cây xanh',
+      caption: 'Sánh bước bên nhau trên con đường tràn ngập nắng mai',
       width: 960,
       height: 720,
       layout: 'landscape',
     },
     {
-      id: 'photo-veil',
-      src: coupleVeil,
-      alt: 'Khoảnh khắc dịu dàng dưới tấm voan cưới lụa mỏng và hoa hồng phấn',
-      caption: 'Ánh hoàng hôn xuyên qua tấm voan lụa dịu êm',
-      width: 720,
-      height: 960,
-      layout: 'portrait',
-    },
-    {
       id: 'photo-rings',
       src: coupleRings,
-      alt: 'Đôi nhẫn cưới vàng champagne đặt cạnh hoa mẫu đơn và dải lụa',
+      alt: 'Đôi nhẫn cưới vàng lấp lánh nâng niu trên đôi bàn tay cô dâu áo ren trắng',
       caption: 'Tín vật gắn kết trọn đời',
       width: 800,
       height: 800,

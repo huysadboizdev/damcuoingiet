@@ -37,11 +37,13 @@ export async function closeTopLayerDialog(dialog: HTMLDialogElement): Promise<vo
   }
   if (!supportsTopLayerExit()) {
     dialog.setAttribute('data-closing', '');
-    const animations = dialog.getAnimations({ subtree: true });
+    void dialog.offsetWidth;
+    const animations =
+      typeof dialog.getAnimations === 'function' ? dialog.getAnimations({ subtree: true }) : [];
     if (animations.length > 0) {
       await Promise.race([
         Promise.allSettled(animations.map((anim) => anim.finished)),
-        new Promise<void>((resolve) => window.setTimeout(resolve, 1200)),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 350)),
       ]);
     }
     if (!dialog.hasAttribute('data-closing')) {
@@ -58,8 +60,10 @@ export async function closeTopLayerDialog(dialog: HTMLDialogElement): Promise<vo
  */
 export function setupDialogFallbacks(dialog: HTMLDialogElement): void {
   dialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    void closeTopLayerDialog(dialog);
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      void closeTopLayerDialog(dialog);
+    }
   });
 
   dialog.addEventListener('close', () => {
@@ -118,14 +122,20 @@ export function createPhotoLightbox(photos: WeddingPhoto[]): PhotoLightbox {
   const counter = document.createElement('span');
   counter.className = 'photo-lightbox__counter';
 
+  const closeForm = document.createElement('form');
+  closeForm.method = 'dialog';
+  closeForm.className = 'photo-lightbox__close-form';
+
   const closeBtn = document.createElement('button');
-  closeBtn.type = 'button';
+  closeBtn.type = 'submit';
+  closeBtn.value = 'close';
   closeBtn.className = 'photo-lightbox__close';
   closeBtn.setAttribute('aria-label', 'Đóng hộp thoại xem ảnh');
   closeBtn.setAttribute('autofocus', '');
   closeBtn.textContent = '✕';
+  closeForm.append(closeBtn);
 
-  header.append(title, counter, closeBtn);
+  header.append(title, counter, closeForm);
 
   const stage = document.createElement('div');
   stage.className = 'photo-lightbox__stage';
@@ -171,8 +181,15 @@ export function createPhotoLightbox(photos: WeddingPhoto[]): PhotoLightbox {
     counter.textContent = `${activeIndex + 1} / ${photos.length}`;
   };
 
-  closeBtn.addEventListener('click', () => {
-    void closeTopLayerDialog(dialog);
+  closeForm.addEventListener('submit', (event) => {
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      void closeTopLayerDialog(dialog);
+    } else if (dialog.open) {
+      // Also explicitly invoke dialog.close() for environments without native form[method=dialog] (e.g. jsdom)
+      event.preventDefault();
+      dialog.close();
+    }
   });
 
   prevBtn.addEventListener('click', () => {

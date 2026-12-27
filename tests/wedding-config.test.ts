@@ -12,15 +12,20 @@ describe('weddingConfig contract', () => {
     expect(weddingConfig.venue.mapsUrl.startsWith('https://')).toBe(true);
   });
 
-  it('provides a hero portrait and at least 4 gallery photos with explicit dimensions and alt text', () => {
-    expect(weddingConfig.assets.heroPortrait.src.length).toBeGreaterThan(0);
-    expect(weddingConfig.assets.peonyArch.src.length).toBeGreaterThan(0);
-    expect(weddingConfig.assets.whiteDoves.src.length).toBeGreaterThan(0);
+  it('provides real photographic floral, dove, petal sprite, and gallery assets', () => {
+    expect(weddingConfig.assets.heroPortrait.src.endsWith('.jpg')).toBe(true);
+    expect(weddingConfig.assets.peonyArch.src.endsWith('.png')).toBe(true);
+    expect(weddingConfig.assets.floralCorner.src.endsWith('.png')).toBe(true);
+    expect(weddingConfig.assets.whiteDoves.src.endsWith('.png')).toBe(true);
+    expect(weddingConfig.assets.doveLeft.src.endsWith('.png')).toBe(true);
+    expect(weddingConfig.assets.doveRight.src.endsWith('.png')).toBe(true);
+    expect(weddingConfig.assets.doveSoaring.src.endsWith('.png')).toBe(true);
     expect(weddingConfig.assets.waxSeal.src.length).toBeGreaterThan(0);
+    expect(weddingConfig.assets.petalSprites.length).toBe(3);
 
     expect(weddingConfig.gallery.length).toBeGreaterThanOrEqual(4);
     for (const photo of weddingConfig.gallery) {
-      expect(photo.src.length).toBeGreaterThan(0);
+      expect(photo.src.endsWith('.jpg')).toBe(true);
       expect(photo.alt.trim().length).toBeGreaterThan(0);
       expect(photo.width).toBeGreaterThan(0);
       expect(photo.height).toBeGreaterThan(0);

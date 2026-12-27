@@ -38,6 +38,24 @@ export function createEnvelopeStage(options: EnvelopeStageOptions): EnvelopeStag
   archImg.height = config.assets.peonyArch.height;
   archImg.decoding = 'async';
 
+  const cornerLeft = document.createElement('img');
+  cornerLeft.className = 'envelope-stage__corner envelope-stage__corner--left';
+  cornerLeft.src = config.assets.floralCorner.src;
+  cornerLeft.alt = '';
+  cornerLeft.setAttribute('aria-hidden', 'true');
+  cornerLeft.width = config.assets.floralCorner.width;
+  cornerLeft.height = config.assets.floralCorner.height;
+  cornerLeft.decoding = 'async';
+
+  const cornerRight = document.createElement('img');
+  cornerRight.className = 'envelope-stage__corner envelope-stage__corner--right';
+  cornerRight.src = config.assets.floralCorner.src;
+  cornerRight.alt = '';
+  cornerRight.setAttribute('aria-hidden', 'true');
+  cornerRight.width = config.assets.floralCorner.width;
+  cornerRight.height = config.assets.floralCorner.height;
+  cornerRight.decoding = 'async';
+
   const inner = document.createElement('div');
   inner.className = 'envelope-stage__inner';
 
@@ -101,17 +119,17 @@ export function createEnvelopeStage(options: EnvelopeStageOptions): EnvelopeStag
 
   const doveLeft = document.createElement('img');
   doveLeft.className = 'envelope__dove envelope__dove--left';
-  doveLeft.src = config.assets.whiteDoves.src;
+  doveLeft.src = config.assets.doveLeft.src;
   doveLeft.alt = '';
-  doveLeft.width = config.assets.whiteDoves.width;
-  doveLeft.height = config.assets.whiteDoves.height;
+  doveLeft.width = config.assets.doveLeft.width;
+  doveLeft.height = config.assets.doveLeft.height;
 
   const doveRight = document.createElement('img');
   doveRight.className = 'envelope__dove envelope__dove--right';
-  doveRight.src = config.assets.whiteDoves.src;
+  doveRight.src = config.assets.doveRight.src;
   doveRight.alt = '';
-  doveRight.width = config.assets.whiteDoves.width;
-  doveRight.height = config.assets.whiteDoves.height;
+  doveRight.width = config.assets.doveRight.width;
+  doveRight.height = config.assets.doveRight.height;
 
   dovesLayer.append(doveLeft, doveRight);
   envelope.append(innerCard, pocket, flap, sealBtn, dovesLayer);
@@ -126,8 +144,8 @@ export function createEnvelopeStage(options: EnvelopeStageOptions): EnvelopeStag
   openCta.className = 'envelope-stage__open-cta';
   openCta.textContent = 'Mở Thiệp Mời';
 
-  inner.append(eyebrow, scene, hint, openCta);
-  section.append(archImg, inner);
+  inner.append(archImg, eyebrow, scene, hint, openCta);
+  section.append(cornerLeft, cornerRight, inner);
 
   let completionTimer: number | null = null;
 

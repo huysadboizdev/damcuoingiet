@@ -26,7 +26,11 @@ function bootstrap(): void {
   petalCanvas.className = 'petal-canvas';
   petalCanvas.setAttribute('aria-hidden', 'true');
 
-  const petalEngine = new PetalCanvasEngine(petalCanvas, reducedMotionQuery.matches);
+  const petalEngine = new PetalCanvasEngine(
+    petalCanvas,
+    reducedMotionQuery.matches,
+    weddingConfig.assets.petalSprites
+  );
 
   const controlsBar = document.createElement('div');
   controlsBar.className = 'controls-bar';
