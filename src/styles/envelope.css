@@ -23,17 +23,17 @@
 }
 
 .envelope-stage__arch-top {
-  width: min(460px, 92%);
-  margin: -10px auto -4px;
-  opacity: 0.96;
+  width: min(390px, 86%);
+  margin: -14px auto -24px;
+  opacity: 0.98;
   pointer-events: none;
 }
 
 .envelope-stage__corner {
   position: fixed;
-  bottom: -14px;
-  width: clamp(130px, 22vw, 270px);
-  opacity: 0.88;
+  bottom: -6px;
+  width: clamp(140px, 24vw, 290px);
+  opacity: 0.94;
   pointer-events: none;
   z-index: 1;
 }

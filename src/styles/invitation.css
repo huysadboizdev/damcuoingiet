@@ -41,14 +41,16 @@
 }
 
 .hero__arch {
-  width: min(680px, 100%);
-  margin-bottom: -10px;
+  width: min(640px, 100%);
+  margin-bottom: -108px;
   pointer-events: none;
 }
 
 .hero__doves {
-  width: clamp(180px, 34vw, 260px);
-  margin: 0 auto 8px;
+  position: relative;
+  z-index: 1;
+  width: clamp(220px, 40vw, 320px);
+  margin: 0 auto 10px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -488,22 +490,26 @@
 }
 
 .invitation-footer__doves {
-  width: clamp(120px, 22vw, 154px);
+  width: clamp(128px, 24vw, 168px);
   margin: 0 auto 12px;
-  opacity: 0.94;
+  opacity: 0.96;
 }
 
 .invitation__corner {
   position: absolute;
-  bottom: -8px;
-  width: clamp(88px, 16vw, 195px);
-  opacity: 0.82;
+  bottom: -6px;
+  width: clamp(104px, 19vw, 220px);
+  opacity: 0.9;
   pointer-events: none;
 }
 
 @media (max-width: 640px) {
+  .hero__arch {
+    margin-bottom: -52px;
+  }
+
   .invitation-footer {
-    padding-bottom: 84px;
+    padding-bottom: 108px;
   }
 }
 
