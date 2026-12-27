@@ -1,6 +1,27 @@
-import type { FamilyInfo, WeddingConfig } from '../config/wedding.config';
+import {
+  DEFAULT_PHOTO_PLACEHOLDER,
+  type FamilyInfo,
+  type WeddingConfig,
+} from '../config/wedding.config';
 import { buildGuestInviteUrl } from '../core/guest';
 import { closeTopLayerDialog, createPhotoLightbox, setupDialogFallbacks } from './lightbox';
+
+function createPhotoPlaceholder(label: string, variantClass: string): HTMLDivElement {
+  const box = document.createElement('div');
+  box.className = `photo-placeholder ${variantClass}`;
+
+  const icon = document.createElement('span');
+  icon.className = 'photo-placeholder__icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = '✿';
+
+  const text = document.createElement('span');
+  text.className = 'photo-placeholder__label';
+  text.textContent = label;
+
+  box.append(icon, text);
+  return box;
+}
 
 export interface InvitationViewController {
   element: HTMLElement;
@@ -240,14 +261,24 @@ export function createInvitationView(
   const portraitFrame = document.createElement('div');
   portraitFrame.className = 'hero__portrait-frame';
 
-  const heroPortrait = document.createElement('img');
-  heroPortrait.className = 'hero__portrait-img';
-  heroPortrait.src = config.assets.heroPortrait.src;
-  heroPortrait.alt = config.assets.heroPortrait.alt;
-  heroPortrait.width = config.assets.heroPortrait.width;
-  heroPortrait.height = config.assets.heroPortrait.height;
-  heroPortrait.setAttribute('fetchpriority', 'high');
-  portraitFrame.append(heroPortrait);
+  const heroConfig = config.assets.heroPortrait;
+  if (heroConfig.src) {
+    const heroPortrait = document.createElement('img');
+    heroPortrait.className = 'hero__portrait-img';
+    heroPortrait.src = heroConfig.src;
+    heroPortrait.alt = heroConfig.alt;
+    heroPortrait.width = heroConfig.width;
+    heroPortrait.height = heroConfig.height;
+    heroPortrait.setAttribute('fetchpriority', 'high');
+    portraitFrame.append(heroPortrait);
+  } else {
+    portraitFrame.append(
+      createPhotoPlaceholder(
+        heroConfig.placeholderLabel || DEFAULT_PHOTO_PLACEHOLDER,
+        'hero__portrait-placeholder'
+      )
+    );
+  }
 
   const datePlaque = document.createElement('div');
   datePlaque.className = 'hero__date-plaque';
@@ -303,22 +334,32 @@ export function createInvitationView(
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'gallery-item__btn';
-    btn.setAttribute('aria-label', `Phóng to ảnh: ${photo.caption}`);
+    btn.setAttribute('aria-label', `Phóng to khung ảnh: ${photo.caption}`);
 
-    const img = document.createElement('img');
-    img.className = 'gallery-item__img';
-    img.src = photo.src;
-    img.alt = photo.alt;
-    img.width = photo.width;
-    img.height = photo.height;
-    img.loading = 'lazy';
-    img.decoding = 'async';
+    if (photo.src) {
+      const img = document.createElement('img');
+      img.className = 'gallery-item__img';
+      img.src = photo.src;
+      img.alt = photo.alt;
+      img.width = photo.width;
+      img.height = photo.height;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      btn.append(img);
+    } else {
+      btn.append(
+        createPhotoPlaceholder(
+          photo.placeholderLabel || DEFAULT_PHOTO_PLACEHOLDER,
+          'gallery-item__placeholder'
+        )
+      );
+    }
 
     const figcap = document.createElement('figcaption');
     figcap.className = 'gallery-item__caption';
     figcap.textContent = photo.caption;
 
-    btn.append(img, figcap);
+    btn.append(figcap);
     btn.addEventListener('click', () => {
       lightbox.openAt(index);
     });

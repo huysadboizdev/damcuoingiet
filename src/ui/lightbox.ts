@@ -1,4 +1,4 @@
-import type { WeddingPhoto } from '../config/wedding.config';
+import { DEFAULT_PHOTO_PLACEHOLDER, type WeddingPhoto } from '../config/wedding.config';
 
 let supportsDisplayTransitionCache: boolean | undefined;
 
@@ -150,13 +150,23 @@ export function createPhotoLightbox(photos: WeddingPhoto[]): PhotoLightbox {
   img.className = 'photo-lightbox__img';
   img.decoding = 'async';
 
+  const placeholder = document.createElement('div');
+  placeholder.className = 'photo-lightbox__placeholder';
+  const placeholderIcon = document.createElement('span');
+  placeholderIcon.className = 'photo-placeholder__icon';
+  placeholderIcon.setAttribute('aria-hidden', 'true');
+  placeholderIcon.textContent = '✿';
+  const placeholderLabel = document.createElement('span');
+  placeholderLabel.className = 'photo-placeholder__label';
+  placeholder.append(placeholderIcon, placeholderLabel);
+
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
   nextBtn.className = 'photo-lightbox__nav photo-lightbox__nav--next';
   nextBtn.setAttribute('aria-label', 'Ảnh tiếp theo');
   nextBtn.textContent = '›';
 
-  stage.append(prevBtn, img, nextBtn);
+  stage.append(prevBtn, img, placeholder, nextBtn);
 
   const caption = document.createElement('p');
   caption.className = 'photo-lightbox__caption';
@@ -172,10 +182,20 @@ export function createPhotoLightbox(photos: WeddingPhoto[]): PhotoLightbox {
     }
     activeIndex = (index + photos.length) % photos.length;
     const item = photos[activeIndex];
-    img.src = item.src;
-    img.alt = item.alt;
-    img.width = item.width;
-    img.height = item.height;
+    if (item.src) {
+      img.src = item.src;
+      img.alt = item.alt;
+      img.width = item.width;
+      img.height = item.height;
+      img.hidden = false;
+      placeholder.hidden = true;
+    } else {
+      img.removeAttribute('src');
+      img.alt = '';
+      img.hidden = true;
+      placeholderLabel.textContent = item.placeholderLabel || DEFAULT_PHOTO_PLACEHOLDER;
+      placeholder.hidden = false;
+    }
     title.textContent = 'Album Ảnh Cưới';
     caption.textContent = item.caption;
     counter.textContent = `${activeIndex + 1} / ${photos.length}`;

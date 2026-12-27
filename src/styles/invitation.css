@@ -127,6 +127,48 @@
   border-radius: 210px 210px 14px 14px;
 }
 
+.photo-placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  text-align: center;
+  background: linear-gradient(155deg, #fbf6ee 0%, #f1e5d3 100%);
+  color: var(--ink-secondary);
+}
+
+.photo-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(200, 162, 90, 0.58);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.photo-placeholder__icon {
+  font-size: 1.5rem;
+  color: var(--gold-champagne);
+}
+
+.photo-placeholder__label {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.hero__portrait-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 210px 210px 14px 14px;
+}
+
 .hero__date-plaque {
   margin-top: 28px;
   display: inline-flex;
@@ -302,7 +344,8 @@
   box-shadow: 0 12px 28px -18px rgba(45, 36, 32, 0.35);
 }
 
-.gallery-item__img {
+.gallery-item__img,
+.gallery-item__placeholder {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -311,7 +354,9 @@
 }
 
 .gallery-item--landscape .gallery-item__img,
-.gallery-item--square .gallery-item__img {
+.gallery-item--square .gallery-item__img,
+.gallery-item--landscape .gallery-item__placeholder,
+.gallery-item--square .gallery-item__placeholder {
   aspect-ratio: 4 / 3;
   object-position: center center;
 }
@@ -647,6 +692,27 @@ dialog.host-link-dialog::backdrop {
   width: auto;
   border-radius: var(--radius-sm);
   object-fit: contain;
+}
+
+.photo-lightbox__placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(68vw, 440px);
+  aspect-ratio: 4 / 3;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, #fbf6ee 0%, #f1e5d3 100%);
+  border: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.photo-lightbox__placeholder[hidden],
+.photo-lightbox__img[hidden] {
+  display: none;
 }
 
 .photo-lightbox__nav {

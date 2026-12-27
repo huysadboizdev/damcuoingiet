@@ -1,7 +1,3 @@
-import coupleBouquet from '../assets/couple-bouquet.jpg';
-import coupleGarden from '../assets/couple-garden.jpg';
-import coupleHero from '../assets/couple-hero.jpg';
-import coupleRings from '../assets/couple-rings.jpg';
 import doveLeft from '../assets/dove-left.png';
 import doveRight from '../assets/dove-right.png';
 import doveSoaring from '../assets/dove-soaring.png';
@@ -13,9 +9,12 @@ import petal3 from '../assets/petal-3.png';
 import waxSeal from '../assets/wax-seal.svg';
 import whiteDoves from '../assets/white-doves.png';
 
+export const DEFAULT_PHOTO_PLACEHOLDER = 'Bỏ ảnh cưới của bạn vào';
+
 export interface WeddingPhoto {
   id: string;
-  src: string;
+  src?: string;
+  placeholderLabel?: string;
   alt: string;
   caption: string;
   width: number;
@@ -83,7 +82,7 @@ export interface WeddingConfig {
 
 /**
  * FILE CẤU HÌNH TRUNG TÂM — CHỈ CẦN SỬA FILE NÀY ĐỂ THAY THÔNG TIN & ẢNH CƯỚI THẬT.
- * Để thay ảnh cặp đôi của riêng bạn: chép file .jpg/.png vào `src/assets/` rồi đổi đường dẫn import ở đầu file.
+ * Để chèn ảnh cưới của bạn: chép file .jpg/.png vào `src/assets/`, import ở đầu file rồi gắn `src: tenAnh` vào `heroPortrait` và `gallery`.
  */
 export const weddingConfig: WeddingConfig = {
   defaultGuestTitle: 'Quý Khách',
@@ -129,8 +128,8 @@ export const weddingConfig: WeddingConfig = {
   assets: {
     heroPortrait: {
       id: 'hero-portrait',
-      src: coupleHero,
-      alt: 'Ảnh cưới cô dâu chú rể ôm nhau hạnh phúc dưới ánh nắng chiều dịu ấm',
+      placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
+      alt: 'Khung ảnh cưới chính — bỏ ảnh cưới của bạn vào đây',
       caption: 'Khoảnh khắc hẹn ước trọn đời',
       width: 720,
       height: 960,
@@ -183,35 +182,35 @@ export const weddingConfig: WeddingConfig = {
   gallery: [
     {
       id: 'photo-hero',
-      src: coupleHero,
-      alt: 'Cô dâu trong chiếc voan trắng dịu dàng trong vòng tay chú rể dưới nắng chiều',
-      caption: 'Ánh nắng chiều dịu êm — Nơi khởi đầu lời hứa trăm năm',
+      placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
+      alt: 'Khung ảnh cưới 1 — bỏ ảnh cưới của bạn vào đây',
+      caption: 'Khoảnh khắc hạnh phúc đầu tiên',
       width: 720,
       height: 960,
       layout: 'portrait',
     },
     {
       id: 'photo-bouquet',
-      src: coupleBouquet,
-      alt: 'Bó hoa cưới hoa hồng phấn, mẫu đơn và lá khuynh diệp trên tay cô dâu',
-      caption: 'Bó hoa cưới rạng rỡ sắc hồng phấn và hương dịu nhẹ',
+      placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
+      alt: 'Khung ảnh cưới 2 — bỏ ảnh cưới của bạn vào đây',
+      caption: 'Nụ cười rạng rỡ ngày chung đôi',
       width: 720,
       height: 960,
       layout: 'portrait',
     },
     {
       id: 'photo-garden',
-      src: coupleGarden,
-      alt: 'Cô dâu chú rể nắm tay nhau bước đi trên lối nhỏ rợp bóng cây xanh',
-      caption: 'Sánh bước bên nhau trên con đường tràn ngập nắng mai',
+      placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
+      alt: 'Khung ảnh cưới 3 — bỏ ảnh cưới của bạn vào đây',
+      caption: 'Sánh bước bên nhau trên hành trình mới',
       width: 960,
       height: 720,
       layout: 'landscape',
     },
     {
       id: 'photo-rings',
-      src: coupleRings,
-      alt: 'Đôi nhẫn cưới vàng lấp lánh nâng niu trên đôi bàn tay cô dâu áo ren trắng',
+      placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
+      alt: 'Khung ảnh cưới 4 — bỏ ảnh cưới của bạn vào đây',
       caption: 'Tín vật gắn kết trọn đời',
       width: 800,
       height: 800,

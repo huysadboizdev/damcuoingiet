@@ -12,8 +12,9 @@ describe('weddingConfig contract', () => {
     expect(weddingConfig.venue.mapsUrl.startsWith('https://')).toBe(true);
   });
 
-  it('provides real photographic floral, dove, petal sprite, and gallery assets', () => {
-    expect(weddingConfig.assets.heroPortrait.src.endsWith('.jpg')).toBe(true);
+  it('provides real photographic floral, dove, petal sprite assets and photo placeholder slots', () => {
+    expect(weddingConfig.assets.heroPortrait.src).toBeUndefined();
+    expect(weddingConfig.assets.heroPortrait.placeholderLabel).toBe('Bỏ ảnh cưới của bạn vào');
     expect(weddingConfig.assets.peonyArch.src.endsWith('.png')).toBe(true);
     expect(weddingConfig.assets.floralCorner.src.endsWith('.png')).toBe(true);
     expect(weddingConfig.assets.whiteDoves.src.endsWith('.png')).toBe(true);
@@ -25,7 +26,8 @@ describe('weddingConfig contract', () => {
 
     expect(weddingConfig.gallery.length).toBeGreaterThanOrEqual(4);
     for (const photo of weddingConfig.gallery) {
-      expect(photo.src.endsWith('.jpg')).toBe(true);
+      expect(photo.src).toBeUndefined();
+      expect(photo.placeholderLabel).toBe('Bỏ ảnh cưới của bạn vào');
       expect(photo.alt.trim().length).toBeGreaterThan(0);
       expect(photo.width).toBeGreaterThan(0);
       expect(photo.height).toBeGreaterThan(0);
