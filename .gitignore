@@ -1,8 +1,7 @@
+﻿data/rsvps.json
+data/*.tmp
+assets/**/*.tmp
+_site/
 node_modules/
-dist/
-.superpowers/
 .env
-.env.local
-*.log
 .DS_Store
-Thumbs.db

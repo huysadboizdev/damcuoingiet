@@ -1,20 +1,13 @@
 {
-  "name": "damcuoingiet-wedding-invitation",
+  "name": "thiep-cuoi-xanh-reu",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "Thiệp cưới online - phong bì xanh rêu ảnh polaroid",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit && vite build",
-    "preview": "vite preview --port 4173 --strictPort",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "start": "node server.mjs"
   },
-  "devDependencies": {
-    "@types/node": "^26.6.12",
-    "jsdom": "^25.0.1",
-    "typescript": "^5.7.2",
-    "vite": "^6.0.3",
-    "vitest": "^2.1.8"
+  "engines": {
+    "node": ">=18"
   }
 }

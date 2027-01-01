@@ -1,0 +1,824 @@
+/* =====================================================================
+   Lớp giao diện của site: khung responsive, hiệu ứng, overlay và dialog.
+   Toàn bộ style gốc của thiệp nằm trong invite.css.
+   ===================================================================== */
+
+:root {
+  --cl-green: #465c3d;
+  --cl-green-deep: #2f4030;
+  --cl-ink: #333333;
+  --cl-cream: #f1f0ef;
+  --cl-paper: #fdfcf9;
+  --cl-line: #ddd7c9;
+  --cl-muted: #7b776e;
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  background: var(--cl-cream);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+html.cl-modal-open,
+html.cl-modal-open body {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(70, 92, 61, 0.22);
+}
+
+/* ---------------------------------------------------------------------
+   Khung thiệp: canvas gốc 500px, tự thu phóng theo bề ngang màn hình
+   --------------------------------------------------------------------- */
+
+.cl-invite-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--cl-cream);
+}
+
+.cl-invite-stage {
+  position: relative;
+  width: 500px;
+  margin-left: calc(50% - 250px);
+  transform-origin: top center;
+}
+
+/* Rule gốc #root-page-container{max-width:100vw} sẽ bóp canvas trên mobile
+   trước khi JS kịp scale — bỏ giới hạn này để scale nguyên khối 500px. */
+#root-page-container {
+  max-width: none !important;
+}
+
+/* ---------------------------------------------------------------------
+   Hiệu ứng xuất hiện khi cuộn
+   --------------------------------------------------------------------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: var(--reveal-duration, 1.6s);
+  transition-timing-function: var(--reveal-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js [data-reveal="slide-up"] {
+  transform: translateY(50px);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------
+   Nhạc nền
+   --------------------------------------------------------------------- */
+
+.cl-top-layer {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: min(100%, 500px);
+  padding: calc(10px + env(safe-area-inset-top)) 10px 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.cl-music {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-music img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cl-music.is-playing img {
+  animation: cl-spin 5s linear infinite;
+}
+
+.cl-music:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(70, 92, 61, 0.55);
+}
+
+@keyframes cl-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Lớp nổi dưới: hộp lời chúc + nút thao tác nhanh
+   --------------------------------------------------------------------- */
+
+.cl-bottom-layer {
+  position: fixed;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 990;
+  width: min(100%, 500px);
+  padding: 0 8px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.cl-wish-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.cl-wish-fab {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 150px;
+  height: 39px;
+  padding: 0 7px 0 15px;
+  border: 0;
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 39px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-wish-fab:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.cl-wish-fab span {
+  display: inline-block;
+  width: calc(100% - 24px);
+}
+
+.cl-wish-fab img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.cl-wish-fab:focus-visible {
+  outline: 2px solid var(--cl-green);
+  outline-offset: 3px;
+}
+
+.cl-wish-stream {
+  width: 285px;
+  max-width: calc(100vw - 32px);
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.cl-wish-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.cl-wish-track.is-running {
+  animation: cl-wish-rise var(--cl-wish-duration, 24s) linear infinite;
+}
+
+@keyframes cl-wish-rise {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.cl-wish-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-height: 180px;
+  padding: 40px 0 7px;
+  box-sizing: border-box;
+}
+
+.cl-wish-bubble {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  width: fit-content;
+  min-height: 28px;
+  padding: 2px 10px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  background: rgba(225, 117, 117, 0.5);
+  color: #ffffff;
+  font-family: "Lora Regular", Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.cl-wish-bubble strong {
+  font-weight: 600;
+}
+
+/* Nút quà mừng nằm trong canvas thiệp */
+.cl-gift-trigger {
+  cursor: pointer !important;
+}
+
+.cl-gift-trigger:focus-visible {
+  outline: 2px solid var(--cl-green);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* ---------------------------------------------------------------------
+   Dialog / bottom sheet
+   --------------------------------------------------------------------- */
+
+.cl-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--cl-ink);
+  overflow: visible;
+  box-shadow: none;
+}
+
+.cl-dialog::backdrop {
+  background: rgba(22, 33, 24, 0.48);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.cl-sheet {
+  position: relative;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  background: var(--cl-paper);
+  color: var(--cl-ink);
+  font-family: "Lora Regular", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.55;
+  box-shadow: 0 24px 60px rgba(17, 28, 19, 0.25);
+}
+
+.cl-dialog[open] .cl-sheet {
+  animation: cl-sheet-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cl-sheet-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cl-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0eee7;
+  color: var(--cl-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cl-close:hover {
+  background: #e6e2d7;
+}
+
+.cl-close:focus-visible {
+  outline: 2px solid var(--cl-green);
+  outline-offset: 2px;
+}
+
+.cl-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cl-sheet-head {
+  padding-right: 38px;
+  margin-bottom: 18px;
+}
+
+.cl-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #7c8a73;
+  font-family: "BrikeyMoura Regular", Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cl-sheet-head h2 {
+  margin: 0 0 8px;
+  color: #2f3a2e;
+  font-family: "BrikeyMoura Regular", Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.2px;
+}
+
+.cl-sheet-desc {
+  margin: 0;
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.cl-field > label {
+  padding: 0;
+  color: var(--cl-green);
+  font-family: "BrikeyMoura Regular", Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.cl-fieldset > legend {
+  padding: 0;
+  color: var(--cl-green);
+  font-family: "Lora Regular", Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.cl-fieldset {
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.cl-fieldset > legend {
+  margin-bottom: 6px;
+}
+
+.cl-optional {
+  color: #9a958a;
+  font-family: "Lora Regular", Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.cl-field input,
+.cl-field select,
+.cl-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--cl-line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--cl-ink);
+  font-family: "Lora Regular", Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.4;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cl-field select {
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23465c3d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+}
+
+.cl-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.cl-field input::placeholder,
+.cl-field textarea::placeholder {
+  color: #aaa59b;
+}
+
+.cl-field input:focus,
+.cl-field select:focus,
+.cl-field textarea:focus {
+  outline: none;
+  border-color: var(--cl-green);
+  box-shadow: 0 0 0 3px rgba(70, 92, 61, 0.12);
+}
+
+.cl-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cl-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--cl-line);
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.cl-choice input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cl-green);
+}
+
+.cl-choice:has(input:checked) {
+  border-color: var(--cl-green);
+  background: #f2f5ee;
+}
+
+.cl-choice:focus-within {
+  outline: 2px solid rgba(70, 92, 61, 0.35);
+  outline-offset: 2px;
+}
+
+.cl-form-error {
+  margin: 0 0 10px;
+  color: #b23b3b;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cl-form-status {
+  margin: 0 0 10px;
+  color: var(--cl-green);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cl-fine {
+  margin: 10px 0 18px;
+  color: var(--cl-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.cl-primary,
+.cl-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: "BrikeyMoura Regular", Georgia, "Times New Roman", serif;
+  line-height: 1.3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.cl-primary {
+  border: 0;
+  background: var(--cl-green);
+  color: #ffffff;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px rgba(70, 92, 61, 0.22);
+}
+
+.cl-primary:hover {
+  background: #3a4f32;
+}
+
+.cl-primary:active {
+  transform: translateY(1px);
+}
+
+.cl-primary:disabled {
+  opacity: 0.62;
+  cursor: progress;
+}
+
+.cl-primary:focus-visible,
+.cl-secondary:focus-visible {
+  outline: 2px solid var(--cl-green);
+  outline-offset: 3px;
+}
+
+.cl-secondary {
+  border: 1px solid rgba(70, 92, 61, 0.28);
+  background: transparent;
+  color: var(--cl-green);
+  font-size: 15px;
+  padding: 11px 18px;
+}
+
+.cl-secondary:hover {
+  background: rgba(70, 92, 61, 0.06);
+}
+
+.cl-full {
+  width: 100%;
+}
+
+/* RSVP thành công */
+.cl-success {
+  padding-top: 8px;
+  text-align: center;
+}
+
+.cl-success-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #e8efe4;
+  color: var(--cl-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cl-success-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.cl-success h3 {
+  margin: 0 0 8px;
+  color: var(--cl-green-deep);
+  font-family: "BrikeyMoura Regular", Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cl-success p {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+/* Danh sách lời chúc */
+.cl-wish-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 30vh;
+  max-height: 30dvh;
+  margin: 0 -4px 16px;
+  padding: 0 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.cl-wish-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed #e4dfd2;
+}
+
+.cl-wish-item:last-child {
+  border-bottom: 0;
+}
+
+.cl-wish-avatar {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e7eee2;
+  color: var(--cl-green);
+  font-family: "BrikeyMoura Regular", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cl-wish-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cl-wish-name {
+  margin-bottom: 2px;
+  color: #3f4d38;
+  font-family: "BrikeyMoura Regular", Georgia, "Times New Roman", serif;
+  font-size: 14px;
+}
+
+.cl-wish-text {
+  margin: 0;
+  color: #4b4b4b;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cl-wish-empty {
+  margin: 0;
+  padding: 18px 0;
+  color: #8a857b;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Quà mừng */
+.cl-qr-card {
+  width: min(280px, 100%);
+  margin: 4px auto 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid #e6e0d3;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 6px #f5f2ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cl-qr {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cl-qr svg,
+.cl-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.cl-qr-hint {
+  margin: 0 0 12px;
+  padding: 0 10px;
+  color: var(--cl-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.cl-gift-bank {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f5f1e8;
+  color: #3f4d38;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .cl-dialog {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .cl-sheet {
+    max-height: 92vh;
+    max-height: 92dvh;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+  }
+
+  .cl-sheet-head h2 {
+    font-size: 25px;
+  }
+
+  .cl-wish-list {
+    max-height: 26vh;
+    max-height: 26dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .cl-wish-track.is-running {
+    animation: none;
+  }
+
+  .cl-music.is-playing img {
+    animation: none;
+  }
+
+  .cl-dialog[open] .cl-sheet {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
