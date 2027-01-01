@@ -1,40 +1,39 @@
 :root {
-  /* Royal Floral Garden Palette */
-  --bg-ivory: #faf6f0;
-  --bg-parchment: #f3ece1;
-  --bg-card: #fffdf9;
-  --bg-veil: rgba(255, 253, 249, 0.86);
+  /* Minimalist Heritage Ivory, Forest Sage & Antique Bronze Palette */
+  --bg-canvas: #ece5d5;
+  --bg-ivory: #faf6ee;
+  --bg-card: #fffdf8;
+  --bg-parchment: #f3ece0;
 
-  --gold-champagne: #c8a25a;
-  --gold-light: #e5c787;
-  --gold-deep: #9a7836;
-  --gold-tint: rgba(200, 162, 90, 0.16);
+  --sage-deep: #23463a;
+  --sage-rich: #19342b;
+  --sage-tint: rgba(35, 70, 58, 0.08);
+  --sage-border: rgba(35, 70, 58, 0.24);
+  --sage-hairline: rgba(35, 70, 58, 0.14);
 
-  --peony-blush: #e6b8be;
-  --peony-rose: #d48c9a;
-  --sage-leaf: #8fa488;
+  --gold-antique: #b8954f;
+  --gold-light: #e2c88f;
+  --gold-hairline: rgba(184, 149, 79, 0.42);
+  --terracotta: #9b5b4e;
 
-  --ink-primary: #2d2420;
-  --ink-secondary: #6e5d55;
-  --ink-muted: #8c7a70;
+  --ink-primary: #23463a;
+  --ink-body: #3a4640;
+  --ink-muted: #767e77;
+  --ink-on-dark: #f7f2e8;
 
-  --border-hairline: rgba(200, 162, 90, 0.35);
-  --border-soft: rgba(110, 93, 85, 0.14);
-
-  --shadow-card: 0 24px 60px -24px rgba(59, 41, 31, 0.18);
-  --shadow-envelope: 0 28px 65px -20px rgba(64, 43, 30, 0.28);
-  --shadow-floating: 0 12px 28px -10px rgba(45, 36, 32, 0.18);
+  --shadow-sheet: 0 24px 60px -24px rgba(31, 45, 39, 0.2);
+  --shadow-card: 0 14px 34px -18px rgba(31, 45, 39, 0.22);
+  --shadow-floating: 0 10px 26px -10px rgba(31, 45, 39, 0.24);
 
   /* Typography — Unified Single Vietnamese Font */
   --font-primary: 'Lora', Georgia, 'Times New Roman', serif;
   --font-display: var(--font-primary);
-  --font-script: var(--font-primary);
   --font-body: var(--font-primary);
 
-  /* Spacing & Radii */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  /* Geometry & Bounds */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
-  --container-max: 960px;
+  --container-max: 640px;
 }

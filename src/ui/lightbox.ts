@@ -155,7 +155,7 @@ export function createPhotoLightbox(photos: WeddingPhoto[]): PhotoLightbox {
   const placeholderIcon = document.createElement('span');
   placeholderIcon.className = 'photo-placeholder__icon';
   placeholderIcon.setAttribute('aria-hidden', 'true');
-  placeholderIcon.textContent = '✿';
+  placeholderIcon.textContent = '◇';
   const placeholderLabel = document.createElement('span');
   placeholderLabel.className = 'photo-placeholder__label';
   placeholder.append(placeholderIcon, placeholderLabel);

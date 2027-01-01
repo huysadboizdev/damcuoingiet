@@ -1,15 +1,6 @@
-import doveLeft from '../assets/dove-left.png';
-import doveRight from '../assets/dove-right.png';
-import doveSoaring from '../assets/dove-soaring.png';
-import floralCorner from '../assets/floral-corner.png';
-import peonyArch from '../assets/peony-arch.png';
-import petal1 from '../assets/petal-1.png';
-import petal2 from '../assets/petal-2.png';
-import petal3 from '../assets/petal-3.png';
-import waxSeal from '../assets/wax-seal.svg';
-import whiteDoves from '../assets/white-doves.png';
-
 export const DEFAULT_PHOTO_PLACEHOLDER = 'Bỏ ảnh cưới của bạn vào';
+export const DEFAULT_PORTRAIT_PLACEHOLDER = 'Bỏ ảnh của bạn vào';
+export const DEFAULT_QR_PLACEHOLDER = 'Bỏ mã QR của bạn vào';
 
 export interface WeddingPhoto {
   id: string;
@@ -19,14 +10,7 @@ export interface WeddingPhoto {
   caption: string;
   width: number;
   height: number;
-  layout?: 'featured' | 'portrait' | 'landscape' | 'square';
-}
-
-export interface ImageAsset {
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
+  layout?: 'featured' | 'portrait' | 'landscape';
 }
 
 export interface FamilyInfo {
@@ -35,10 +19,36 @@ export interface FamilyInfo {
   residence: string;
 }
 
+export interface PartyEvent {
+  id: string;
+  heading: string;
+  subtitle: string;
+  timeLabel: string;
+  solarDateLabel: string;
+  lunarDate: string;
+  venueName: string;
+  address: string;
+  mapsUrl: string;
+  closingNote: string;
+}
+
+export interface GiftAccount {
+  id: string;
+  roleLabel: string;
+  bankName: string;
+  accountNumber: string;
+  accountHolder: string;
+  qrSrc?: string;
+  qrAlt: string;
+  qrPlaceholderLabel: string;
+}
+
 export interface WeddingConfig {
   defaultGuestTitle: string;
   invitationHeadline: string;
-  openingQuote: string;
+  announcementHeadline: string;
+  thankYouNote: string;
+  closingBlessing: string;
   groom: {
     firstName: string;
     fullName: string;
@@ -53,51 +63,49 @@ export interface WeddingConfig {
   brideFamily: FamilyInfo;
   ceremony: {
     title: string;
+    subtitle: string;
+    overline: string;
+    hostLocation: string;
     timeLabel: string;
     dayOfWeek: string;
+    dayNumber: string;
+    monthLabel: string;
+    year: string;
     solarDate: string;
+    solarCompactDate: string;
     lunarDate: string;
-    receptionNote: string;
+    isoDate: string;
   };
-  venue: {
-    name: string;
-    hall: string;
-    address: string;
-    mapsUrl: string;
-  };
-  closingBlessing: string;
+  partyEvents: PartyEvent[];
+  giftAccounts: GiftAccount[];
   assets: {
-    heroPortrait: WeddingPhoto;
-    peonyArch: ImageAsset;
-    floralCorner: ImageAsset;
-    whiteDoves: ImageAsset;
-    doveLeft: ImageAsset;
-    doveRight: ImageAsset;
-    doveSoaring: ImageAsset;
-    waxSeal: ImageAsset;
-    petalSprites: string[];
+    coverPortrait: WeddingPhoto;
+    groomPortrait: WeddingPhoto;
+    bridePortrait: WeddingPhoto;
   };
   gallery: WeddingPhoto[];
 }
 
 /**
- * FILE CẤU HÌNH TRUNG TÂM — CHỈ CẦN SỬA FILE NÀY ĐỂ THAY THÔNG TIN & ẢNH CƯỚI THẬT.
- * Để chèn ảnh cưới của bạn: chép file .jpg/.png vào `src/assets/`, import ở đầu file rồi gắn `src: tenAnh` vào `heroPortrait` và `gallery`.
+ * FILE CẤU HÌNH TRUNG TÂM — CHỈ CẦN SỬA FILE NÀY ĐỂ ĐỔI THÔNG TIN, ẢNH CƯỚI & MÃ QR THẬT.
+ * Chép file .jpg/.png vào `src/assets/`, import ở đầu file rồi gắn `src` (ảnh cưới) hoặc `qrSrc` (mã QR).
  */
 export const weddingConfig: WeddingConfig = {
   defaultGuestTitle: 'Quý Khách',
   invitationHeadline: 'Trân Trọng Kính Mời',
-  openingQuote:
-    'Giữa vườn hoa rực rỡ và đôi cánh bồ câu trắng thanh bình, chúng tôi trân trọng mời bạn tới chung vui trong ngày trọng đại đánh dấu hành trình trăm năm.',
+  announcementHeadline: 'Trân trọng báo tin lễ thành hôn của con chúng tôi',
+  thankYouNote: 'Sự hiện diện của Quý Khách là niềm vinh hạnh lớn lao đối với hai gia đình.',
+  closingBlessing:
+    'Trân trọng cảm ơn những lời chúc phúc và tình cảm quý báu của Quý Khách dành cho đôi uyên ương.',
   groom: {
     firstName: 'Minh Quân',
     fullName: 'Nguyễn Minh Quân',
-    orderLabel: 'Trưởng nam',
+    orderLabel: 'Chú Rể',
   },
   bride: {
     firstName: 'Thảo Vy',
     fullName: 'Trần Thảo Vy',
-    orderLabel: 'Út nữ',
+    orderLabel: 'Cô Dâu',
   },
   groomFamily: {
     sideTitle: 'Nhà Trai',
@@ -110,74 +118,91 @@ export const weddingConfig: WeddingConfig = {
     residence: 'Phường Bến Nghé, Thành phố Hồ Chí Minh',
   },
   ceremony: {
-    title: 'Lễ Thành Hôn & Tiệc Mừng',
-    timeLabel: '11 giờ 00',
+    title: 'Trân Trọng Kính Mời',
+    subtitle: 'the wedding ceremony',
+    overline: 'Hôn lễ được cử hành tại',
+    hostLocation: 'Tư Gia Nhà Trai',
+    timeLabel: 'Vào lúc 10:30',
     dayOfWeek: 'Chủ Nhật',
+    dayNumber: '17',
+    monthLabel: 'Tháng 01',
+    year: '2027',
     solarDate: '17 · 01 · 2027',
-    lunarDate: 'Nhằm ngày 10 tháng Chạp năm Bính Ngọ',
-    receptionNote: 'Đón khách từ 10:30 · Khai tiệc chính thức lúc 11:30',
+    solarCompactDate: '17.01.2027',
+    lunarDate: '(Nhằm ngày 10 tháng Chạp năm Bính Ngọ)',
+    isoDate: '2027-01-17T10:30:00+07:00',
   },
-  venue: {
-    name: 'Trung Tâm Hội Nghị & Tiệc Cưới Hoàng Gia',
-    hall: 'Sảnh Vườn Hoa Mẫu Đơn — Tầng 2',
-    address: 'Số 88 Đường Hoa Hồng, Quận 1, Thành phố Hồ Chí Minh',
-    mapsUrl: 'https://maps.google.com/?q=Ho+Chi+Minh+City+Vietnam',
-  },
-  closingBlessing:
-    'Sự hiện diện của Quý Khách là niềm vinh hạnh lớn lao và là lời chúc phúc quý giá nhất dành cho đôi uyên ương.',
+  partyEvents: [
+    {
+      id: 'groom-party',
+      heading: 'Tiệc Nhà Trai',
+      subtitle: 'the wedding party',
+      timeLabel: '11:30',
+      solarDateLabel: 'Chủ Nhật · 17 · 01 · 2027',
+      lunarDate: '(Nhằm ngày 10 tháng Chạp năm Bính Ngọ)',
+      venueName: 'Tư Gia Nhà Trai',
+      address: 'Số 28 Phố Tràng Tiền, Phường Hoàn Kiếm, Thành phố Hà Nội',
+      mapsUrl: 'https://maps.google.com/?q=Hoan+Kiem+Hanoi+Vietnam',
+      closingNote: 'Rất hân hạnh được đón tiếp',
+    },
+    {
+      id: 'bride-party',
+      heading: 'Tiệc Nhà Gái',
+      subtitle: 'the wedding party',
+      timeLabel: '17:00',
+      solarDateLabel: 'Thứ Bảy · 16 · 01 · 2027',
+      lunarDate: '(Nhằm ngày 09 tháng Chạp năm Bính Ngọ)',
+      venueName: 'Trung Tâm Tiệc Cưới Hoàng Gia',
+      address: 'Số 88 Đường Nguyễn Huệ, Quận 1, Thành phố Hồ Chí Minh',
+      mapsUrl: 'https://maps.google.com/?q=Ho+Chi+Minh+City+Vietnam',
+      closingNote: 'Rất hân hạnh được đón tiếp',
+    },
+  ],
+  giftAccounts: [
+    {
+      id: 'gift-groom',
+      roleLabel: 'Mừng Cưới Nhà Trai · Chú Rể',
+      bankName: 'Vietcombank',
+      accountNumber: '0011009988776',
+      accountHolder: 'NGUYEN MINH QUAN',
+      qrAlt: 'Mã QR chuyển khoản mừng cưới Chú Rể Nguyễn Minh Quân',
+      qrPlaceholderLabel: DEFAULT_QR_PLACEHOLDER,
+    },
+    {
+      id: 'gift-bride',
+      roleLabel: 'Mừng Cưới Nhà Gái · Cô Dâu',
+      bankName: 'Techcombank',
+      accountNumber: '1903888999001',
+      accountHolder: 'TRAN THAO VY',
+      qrAlt: 'Mã QR chuyển khoản mừng cưới Cô Dâu Trần Thảo Vy',
+      qrPlaceholderLabel: DEFAULT_QR_PLACEHOLDER,
+    },
+  ],
   assets: {
-    heroPortrait: {
-      id: 'hero-portrait',
+    coverPortrait: {
+      id: 'cover-portrait',
       placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
-      alt: 'Khung ảnh cưới chính — bỏ ảnh cưới của bạn vào đây',
-      caption: 'Khoảnh khắc hẹn ước trọn đời',
+      alt: 'Khung ảnh chính trên cổng Nguyệt Môn — bỏ ảnh cưới của bạn vào đây',
+      caption: 'Nguyệt Môn Báo Hỷ',
       width: 720,
-      height: 960,
-      layout: 'featured',
+      height: 720,
     },
-    peonyArch: {
-      src: peonyArch,
-      width: 1205,
-      height: 695,
-      alt: 'Vòm hoa mẫu đơn hồng, hoa hồng Anh kem ngà và lá khuynh diệp',
+    groomPortrait: {
+      id: 'groom-portrait',
+      placeholderLabel: DEFAULT_PORTRAIT_PLACEHOLDER,
+      alt: 'Khung chân dung Chú Rể Minh Quân',
+      caption: 'Chú Rể Minh Quân',
+      width: 480,
+      height: 480,
     },
-    floralCorner: {
-      src: floralCorner,
-      width: 542,
-      height: 560,
-      alt: 'Cụm hoa mẫu đơn, hoa hồng kem và khuynh diệp trang trí góc thiệp',
+    bridePortrait: {
+      id: 'bride-portrait',
+      placeholderLabel: DEFAULT_PORTRAIT_PLACEHOLDER,
+      alt: 'Khung chân dung Cô Dâu Thảo Vy',
+      caption: 'Cô Dâu Thảo Vy',
+      width: 480,
+      height: 480,
     },
-    whiteDoves: {
-      src: whiteDoves,
-      width: 640,
-      height: 329,
-      alt: 'Đôi chim bồ câu trắng bay tự nhiên hướng về nhau thanh bình',
-    },
-    doveLeft: {
-      src: doveLeft,
-      width: 276,
-      height: 320,
-      alt: 'Chim bồ câu trắng bên trái bay hướng vào nhau',
-    },
-    doveRight: {
-      src: doveRight,
-      width: 340,
-      height: 274,
-      alt: 'Chim bồ câu trắng bên phải bay lướt hướng vào nhau',
-    },
-    doveSoaring: {
-      src: doveSoaring,
-      width: 360,
-      height: 185,
-      alt: 'Đôi chim bồ câu trắng bay song đôi thanh bình',
-    },
-    waxSeal: {
-      src: waxSeal,
-      width: 220,
-      height: 220,
-      alt: 'Con dấu sáp vàng champagne dập nổi họa tiết bồ câu và hoa mẫu đơn',
-    },
-    petalSprites: [petal1, petal2, petal3],
   },
   gallery: [
     {
@@ -185,36 +210,36 @@ export const weddingConfig: WeddingConfig = {
       placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
       alt: 'Khung ảnh cưới 1 — bỏ ảnh cưới của bạn vào đây',
       caption: 'Khoảnh khắc hạnh phúc đầu tiên',
-      width: 720,
-      height: 960,
-      layout: 'portrait',
+      width: 960,
+      height: 640,
+      layout: 'featured',
     },
     {
-      id: 'photo-bouquet',
+      id: 'photo-couple-left',
       placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
       alt: 'Khung ảnh cưới 2 — bỏ ảnh cưới của bạn vào đây',
       caption: 'Nụ cười rạng rỡ ngày chung đôi',
       width: 720,
-      height: 960,
+      height: 900,
       layout: 'portrait',
     },
     {
-      id: 'photo-garden',
+      id: 'photo-couple-right',
       placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
       alt: 'Khung ảnh cưới 3 — bỏ ảnh cưới của bạn vào đây',
       caption: 'Sánh bước bên nhau trên hành trình mới',
-      width: 960,
-      height: 720,
-      layout: 'landscape',
+      width: 720,
+      height: 900,
+      layout: 'portrait',
     },
     {
-      id: 'photo-rings',
+      id: 'photo-wide',
       placeholderLabel: DEFAULT_PHOTO_PLACEHOLDER,
       alt: 'Khung ảnh cưới 4 — bỏ ảnh cưới của bạn vào đây',
-      caption: 'Tín vật gắn kết trọn đời',
-      width: 800,
-      height: 800,
-      layout: 'square',
+      caption: 'Hẹn ước trăm năm',
+      width: 960,
+      height: 640,
+      layout: 'landscape',
     },
   ],
 };
